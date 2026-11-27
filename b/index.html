@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>星展環星匯 APP 情境操作引導｜賴志成 Isaac Lai</title>
+<meta name="description" content="星展環星匯 APP 情境操作引導影片：把客戶的螢幕錄影轉成一看就懂的操作引導。影片製作・動態設計：賴志成。">
+<meta property="og:title" content="星展環星匯 APP 情境操作引導｜賴志成">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://isaaac1981-lai.github.io/ai-works/b/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   quiet, confident, cut like an edit: image, card, image, strip, image, credits
+  IDEA    an awards case film you read by scrolling; each band is a shot
+  PICTURE the client's own app screens on a deep violet ground, never retouched
+  COLOUR  charcoal #121113 and warm white #f2eee6; one violet taken from the key art (#8b5cf6 / #6d28d9 on light)
+  TYPE    Noto Sans TC 900 for titles, Barlow Condensed for English lines, JetBrains Mono for timecode
+*/
+:root{
+  --char:#121113; --char2:#1b1a1d; --warm:#f2eee6; --warm2:#e7e2d8;
+  --ink:#121113; --ink2:#4a4640; --mute:#8a857c; --line:#d6d0c4; --lineD:#2c2a2f;
+  --acc:#8b5cf6; --accL:#6d28d9;
+  --tc:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--char);color:var(--warm);font:16px/1.75 var(--tc);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.light :focus-visible{outline-color:var(--accL)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.en{font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.tcode{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.light{background:var(--warm);color:var(--ink)}
+
+/* top bar sits over the key art */
+.bar{position:absolute;top:0;left:0;right:0;z-index:5}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.bar a{text-decoration:none;font-size:14px;opacity:.85}
+.bar a:hover{opacity:1}
+.bar .back{font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+
+/* 1 — key art, full bleed */
+.open{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#0d0a14}
+.open .key{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,20,.92) 0%,rgba(13,10,20,.55) 34%,rgba(13,10,20,0) 55%)}
+.open .wrap{position:relative;z-index:2;width:100%}
+.open h1{font-weight:900;font-size:clamp(50px,7.2vw,118px);line-height:1;letter-spacing:.02em}
+.open h1 small{display:block;font-size:.36em;font-weight:900;letter-spacing:.06em;margin-top:.45em}
+.open .sub{margin-top:28px;font-size:clamp(15px,1.4vw,19px);color:#d9d3e6}
+.open .meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px;font-size:14px;color:#b9b2c8}
+.open .meta b{font-weight:500;color:var(--warm)}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:14px 26px 14px 18px;border:0;border-radius:999px;
+  background:var(--acc);color:#fff;font:500 16px var(--tc);cursor:pointer;min-height:48px;transition:transform .2s,background .2s}
+.btn:hover{background:#7c4ef0;transform:translateY(-1px)}
+.btn i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal}
+.btn i::before{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.player{position:absolute;inset:0;z-index:6;background:rgba(10,9,12,.96);display:none;align-items:center;justify-content:center;padding:72px clamp(16px,4vw,56px) 32px}
+.player.on{display:flex}
+.player .frame{width:min(100%,calc((100svh - 140px) * 16 / 9));aspect-ratio:16/9;background:#000}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.player .x{position:absolute;top:16px;right:clamp(16px,4vw,56px);height:44px;padding:0 18px;border-radius:999px;border:1px solid #3b3842;background:transparent;color:var(--warm);font:500 14px var(--tc);cursor:pointer}
+.player .x:hover{border-color:var(--acc)}
+
+/* 2 — the question, a quiet card */
+.q{padding:clamp(96px,14vw,200px) 0 clamp(80px,10vw,150px)}
+.q h2{font-weight:900;font-size:clamp(30px,4.3vw,66px);line-height:1.25;letter-spacing:.01em}
+.q h2 span{display:block;white-space:nowrap}
+.q p{max-width:620px;margin-top:44px;font-size:17px;color:var(--ink2)}
+
+/* 3 — wide flow beside one detail, top and bottom edges aligned */
+.site{padding:clamp(72px,8vw,120px) 0}
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.pair figure img{width:100%;height:auto}
+.pair .wide img{aspect-ratio:2400/1000}
+.pair .tight img{aspect-ratio:1200/1000;object-fit:cover}
+figcaption{margin-top:14px;font-size:14px;line-height:1.65;color:#a7a1ae;max-width:56ch}
+figcaption .en{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+
+/* 4 — three frames of one scene, laid out like a cut */
+.cut{padding:clamp(80px,9vw,140px) 0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.strip figure{scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.strip .tcode{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--accL);border-top:1px solid var(--ink);padding-top:8px}
+.strip .tcode span:last-child{color:var(--mute)}
+.strip p{margin-top:8px;font-size:15px;line-height:1.65;color:var(--ink2)}
+.cut .note{margin-top:56px;max-width:760px;font-size:clamp(18px,1.6vw,22px);line-height:1.75;font-weight:500}
+.cut .note .en{display:block;font-size:12px;color:var(--accL);margin-bottom:10px;font-weight:500}
+
+/* 5 — one finished shot, wide */
+.result{padding:clamp(72px,8vw,120px) 0 clamp(60px,7vw,100px)}
+.shot{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;overflow:hidden}
+.shot .lab{position:absolute;left:24px;top:22px;z-index:2;display:flex;align-items:center;gap:14px;font-size:15px}
+.shot .lab i{width:56px;height:56px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.shot .lab i::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 28%)}
+.shot.on{cursor:default}.shot.on::after{display:none}
+.shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.outcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:start;margin-top:18px}
+.outcome p{font-size:14px;color:#a7a1ae;max-width:62ch}
+.films{display:flex;flex-wrap:wrap;gap:8px}
+.films a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--lineD);border-radius:12px;text-decoration:none;font-size:14px;transition:border-color .2s,background .2s}
+.films a:hover{border-color:var(--acc);background:var(--char2)}
+.films a .tcode{font-size:11px;color:var(--acc)}
+
+/* 6 — credits */
+.end{padding:clamp(96px,11vw,170px) 0 0}
+.end h2{font-weight:900;font-size:clamp(44px,7vw,110px);line-height:1;letter-spacing:.02em}
+.end .en.t{display:block;margin-top:14px;font-size:15px;color:var(--mute)}
+.credits{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;margin-top:72px;border-top:2px solid var(--ink);padding-top:28px}
+.credits .me b{display:block;font-size:22px;font-weight:900}
+.credits .me span{display:block;margin-top:6px;color:var(--ink2)}
+.roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.roll div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.roll dt{color:var(--mute)}
+.roll dd{font-weight:500}
+.next{display:flex;justify-content:space-between;gap:20px;margin-top:110px;padding:28px 0 40px;border-top:1px solid var(--line)}
+.next a{text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.next a .en{font-size:12px;color:var(--mute)}
+.next a b{font-size:18px;font-weight:500}
+.next a:hover b{color:var(--accL)}
+.next .r{text-align:right}
+
+@media (max-width:860px){
+  .open{align-items:flex-end;padding-bottom:56px}
+  .open::after{background:linear-gradient(0deg,rgba(13,10,20,.97) 0%,rgba(13,10,20,.86) 48%,rgba(13,10,20,.15) 85%)}
+  .q h2{font-size:27px}
+  .q h2 span{white-space:normal}
+  .open .key{object-position:78% 50%}
+  .pair{grid-template-columns:1fr;gap:36px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * clamp(20px,4vw,56px));padding-right:clamp(20px,4vw,56px);scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 78%}
+  .outcome{grid-template-columns:1fr}
+  .shot .lab{left:14px;top:12px}.shot .lab i{width:46px;height:46px}
+  .credits{grid-template-columns:1fr}
+  .roll{grid-template-columns:1fr}
+  .next{flex-direction:column}.next .r{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · key art -->
+<section class="open" id="top" aria-label="開場">
+  <div class="bar"><div class="wrap">
+    <a href="../index.html">Isaac Lai 賴志成</a>
+    <a class="back" href="../index.html">All works</a>
+  </div></div>
+  <img class="key" src="hero.jpg" alt="星展環星匯 APP 引導影片中的四個畫面：點選換匯、填寫受款人、密碼規則、複製帳戶資訊">
+  <div class="wrap">
+    <h1>星展環星匯<small>APP 情境操作引導</small></h1>
+    <div class="sub en">GlobeSend · In-App Guide Films</div>
+    <div class="meta">
+      <span>客戶 <b>星展銀行</b></span>
+      <span>形式 <b>4 支直式引導影片＋Case Study</b></span>
+      <span>賴志成 <b>影片製作・動態設計</b></span>
+    </div>
+    <button class="btn" type="button" id="playFull"><i aria-hidden="true"></i>播放完整影片</button>
+  </div>
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="完整影片">
+    <button class="x" type="button" id="closeFull">關閉 ✕</button>
+    <div class="frame" id="frame"></div>
+  </div>
+</section>
+
+<!-- 2 · the question -->
+<section class="q light" aria-label="命題">
+  <div class="wrap">
+    <h2><span>使用者只盯著一支手機，</span><span>怎麼讓他一眼看懂下一步？</span></h2>
+    <p>客戶手上只有 APP 的螢幕錄影。任務是把四個常見情境：新增受款人、換匯與大額申報、忘記密碼、開始國外匯款，轉成使用者一看就懂的操作引導影片。</p>
+  </div>
+</section>
+
+<!-- 3 · the whole path, and where I chose to look -->
+<section class="site" aria-label="流程與細節">
+  <div class="wrap pair">
+    <figure class="wide">
+      <img src="flow.jpg" alt="新增受款人的四個步驟畫面：受款人列表、信任提示、填寫資料、新增完成" loading="lazy">
+      <figcaption><span class="en">Flow · 新增受款人</span>從受款人列表、信任提示、填寫資料到新增完成，同一條操作路徑，依情境重新安排節奏。</figcaption>
+    </figure>
+    <figure class="tight">
+      <img src="detail.jpg" alt="受款人姓名欄位旁的字卡「姓名必須正確」" loading="lazy">
+      <figcaption><span class="en">Detail</span>最容易填錯的欄位，用動態字卡直接指出來。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · three frames of one scene -->
+<section class="cut light" aria-label="剪輯方法">
+  <div class="wrap">
+    <div class="strip" tabindex="0" aria-label="《忘記密碼》連續三個影格，可左右滑動">
+      <figure>
+        <img src="frame-1.jpg" alt="原始畫面：四條密碼規則列在同一個區塊" loading="lazy">
+        <div class="tcode"><span>00:00:37:00</span><span>《忘記密碼》</span></div>
+        <p>原始畫面。四條規則擠在同一塊，很難一次讀完。</p>
+      </figure>
+      <figure>
+        <img src="frame-2.jpg" alt="字卡：密碼設定規則 01／04" loading="lazy">
+        <div class="tcode"><span>00:00:40:00</span><span>01 / 04</span></div>
+        <p>改成字卡，一次只出一條，標上序號，讓人知道還剩幾條。</p>
+      </figure>
+      <figure>
+        <img src="frame-3.jpg" alt="字卡：密碼設定規則 02／04" loading="lazy">
+        <div class="tcode"><span>00:00:43:00</span><span>02 / 04</span></div>
+        <p>下一條接著進場，讀完一條才換下一條。</p>
+      </figure>
+    </div>
+    <p class="note"><span class="en">Director's note</span>我沒有重做 APP 的畫面，而是在錄影上疊一層引導：把需要記住的規則拆成一次一條的字卡。這些字卡動態全部是我用提示詞在 Codex 的 HyperFrames 裡做出來的，旁白則交給 AI 生成。</p>
+  </div>
+</section>
+
+<!-- 5 · one finished shot -->
+<section class="result" aria-label="成果">
+  <div class="wrap">
+    <div class="shot" id="shot" role="button" tabindex="0" aria-label="播放精選片段（有聲）" style="background-image:url(result.jpg)">
+      <div class="lab"><i aria-hidden="true"></i><span>播放精選片段・有聲</span></div>
+    </div>
+    <div class="outcome">
+      <p>完成的 4 支影片作為星展環星匯 APP 的操作示範，每支對應一個常見情境；另剪一支 84 秒 Case Study 說明製作方法（非公開連結，僅供審閱）。</p>
+      <div class="films">
+        <a href="https://www.youtube.com/shorts/7fcpRDxxbNY" target="_blank" rel="noopener"><span class="tcode">01</span>新增受款人</a>
+        <a href="https://www.youtube.com/shorts/E6PpOcFwZis" target="_blank" rel="noopener"><span class="tcode">02</span>換匯＋大額申報</a>
+        <a href="https://www.youtube.com/shorts/NQi1dOEU_TQ" target="_blank" rel="noopener"><span class="tcode">03</span>忘記密碼</a>
+        <a href="https://www.youtube.com/shorts/n7KlZ7ppszI" target="_blank" rel="noopener"><span class="tcode">04</span>開始國外匯款</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · credits -->
+<section class="end light" aria-label="製作名單">
+  <div class="wrap">
+    <h2>星展環星匯</h2>
+    <span class="en t">GlobeSend · In-App Guide Films</span>
+    <div class="credits">
+      <div class="me"><b>賴志成 Isaac Lai</b><span>影片製作・動態設計</span></div>
+      <dl class="roll">
+        <!-- 有其他團隊成員時，照同樣格式在這裡加一行 -->
+        <div><dt>客戶</dt><dd>星展銀行</dd></div>
+        <div><dt>影片製作</dt><dd>賴志成</dd></div>
+        <div><dt>動態設計</dt><dd>賴志成</dd></div>
+        <div><dt>動態工具</dt><dd>Codex × HyperFrames</dd></div>
+        <div><dt>旁白</dt><dd>AI 生成</dd></div>
+        <div><dt>素材</dt><dd>客戶提供之 APP 螢幕錄影</dd></div>
+      </dl>
+    </div>
+    <nav class="next" aria-label="作品導覽">
+      <a href="../index.html"><span class="en">← Back</span><b>回到作品列表</b></a>
+      <a class="r" href="../index.html#caseB"><span class="en">Next work →</span><b>私校退撫儲金導流短影音</b></a>
+    </nav>
+  </div>
+</section>
+
+<script>
+{
+  const CASE = 'bNQGb0HoAt4';
+  const yt = (id, start) => `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&cc_load_policy=1${start ? '&start=' + start : ''}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="星展環星匯 Case Study"></iframe>`;
+
+  // full film opens in place over the key art
+  const player = document.getElementById('player'), frame = document.getElementById('frame');
+  const openBtn = document.getElementById('playFull'), closeBtn = document.getElementById('closeFull');
+  const shot = document.getElementById('shot');
+  const stopShot = () => { if (shot.classList.contains('on')) { shot.classList.remove('on'); shot.innerHTML = '<div class="lab"><i aria-hidden="true"></i><span>播放精選片段・有聲</span></div>'; } };
+  const close = () => { player.classList.remove('on'); frame.innerHTML = ''; openBtn.focus(); };
+  openBtn.addEventListener('click', () => { stopShot(); frame.innerHTML = yt(CASE); player.classList.add('on'); closeBtn.focus(); });
+  closeBtn.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && player.classList.contains('on')) close(); });
+
+  // finished shot: plays the first film segment with its voiceover, only when the visitor asks
+  const playShot = () => {
+    if (shot.classList.contains('on')) return;
+    if (player.classList.contains('on')) close();
+    shot.classList.add('on'); shot.innerHTML = yt(CASE, 17);
+  };
+  shot.addEventListener('click', playShot);
+  shot.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !shot.classList.contains('on')) { e.preventDefault(); playShot(); } });
+}
+</script>
+
+<!-- came here from the orbit page (?from=orbit&p=…): offer a one-click way back to the same project -->
+<script>
+(() => {
+  const q = new URLSearchParams(location.search); if (q.get('from') !== 'orbit') return;
+  const a = document.createElement('a');
+  a.href = '../c/orbit.html#p=' + encodeURIComponent(q.get('p') || '');
+  a.textContent = '← 回到軌道';
+  a.setAttribute('aria-label', '回到軌道頁，打開剛才的專案');
+  a.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:14px;white-space:nowrap;' +
+    'padding:clamp(16px,1.7vw,24px) clamp(28px,3vw,44px);border-radius:999px;background:rgba(36,18,79,.92);color:#f6f1ff;border:2px solid rgba(176,124,255,.6);' +
+    'font:500 clamp(22px,2.2vw,30px)/1 "Noto Sans TC",-apple-system,"PingFang TC",sans-serif;text-decoration:none;letter-spacing:.04em;' +
+    'box-shadow:0 10px 30px rgba(20,8,50,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)';
+  document.body.append(a);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>空間，讓事情發生｜賴志成 Isaac Lai</title>
+<meta name="description" content="賴志成 Isaac Lai：劇場技術與展演統籌、紀錄片導演與拍攝、影片團隊統籌、AI 影音。四個章節，一條主線。">
+<meta property="og:title" content="空間，讓事情發生｜賴志成 Isaac Lai">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://isaaac1981-lai.github.io/ai-works/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   a director's reel told as four acts; plain, specific, no adjectives doing the work
+  IDEA    a programme booklet for a long run: act cards cut in like scene changes
+  PICTURE real stills where they exist; elsewhere the numbers and quotes are the picture
+  COLOUR  warm paper + charcoal act cards; one accent per act (amber, teal, coral, violet)
+  TYPE    Noto Serif TC for headlines, Noto Sans TC body, IBM Plex Mono for years and labels
+*/
+:root{
+  --paper:#f3f0ea; --paper2:#faf8f4; --char:#151417; --ink:#151417; --body:#3d3a35; --mute:#7d786f; --line:#dbd6cc; --lineD:#2e2c31;
+  --a1:#c9822b; --a2:#1f8a7a; --a3:#c8553d; --a4:#7c5ce0;
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--a4);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,240,234,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.bar .me{font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-size:13.5px;text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap;color:var(--body)}
+.bar nav a.on{background:var(--char);color:var(--paper)}
+
+/* hero */
+.hero{padding:clamp(72px,10vw,140px) 0 clamp(56px,7vw,96px)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,92px);line-height:1.12;letter-spacing:.01em}
+.hero .lead{margin-top:28px;max-width:640px;font-size:clamp(16px,1.4vw,19px);color:var(--body)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border-top:2px solid var(--ink)}
+.stats div{padding:18px 16px 4px 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.stats span{font-size:13.5px;color:var(--body)}
+.pick{margin-top:56px}
+.pick p{font-size:14px;color:var(--mute);margin-bottom:12px}
+.pick .chips{display:flex;flex-wrap:wrap;gap:10px}
+.pick a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:14px;background:var(--paper2);text-decoration:none;font-size:15px;transition:background .2s,color .2s}
+.pick a i{width:9px;height:9px;border-radius:50%;font-style:normal}
+.pick a:hover{background:var(--char);color:var(--paper)}
+.pick .orb{border-style:dashed}
+
+/* act card: hard cut to charcoal */
+.act{background:var(--char);color:var(--paper);padding:clamp(80px,11vw,150px) 0 clamp(64px,8vw,110px)}
+.act .no{font-family:var(--mono);font-size:13px;letter-spacing:.14em}
+.act h2{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,80px);line-height:1.15;margin-top:18px}
+.act .yrs{font-family:var(--mono);font-size:14px;color:#a9a3ac;margin-top:14px}
+.act .thesis{max-width:680px;margin-top:28px;font-size:clamp(16px,1.4vw,19px);color:#d8d3da}
+.act .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.act .skills span{font-size:13px;padding:5px 12px;border:1px solid #3a3740;border-radius:999px;color:#cfcad2}
+
+/* case blocks */
+.cases{padding:clamp(64px,8vw,110px) 0}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);padding:44px 0;border-top:1px solid var(--line)}
+.case:first-child{border-top:0;padding-top:0}
+.case .tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.case h3{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.35;margin-top:8px}
+.case .src{font-size:14px;color:var(--mute);margin-top:10px}
+.case .big{margin-top:28px;font-family:var(--serif);font-size:clamp(44px,5vw,68px);line-height:1}
+.case .big small{display:block;font-family:var(--sans);font-size:14px;color:var(--body);margin-top:8px}
+.steps{display:grid;gap:0;border-top:1px solid var(--ink)}
+.steps div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.steps dt{font-family:var(--mono);font-size:12px;color:var(--mute);padding-top:4px}
+.quote{margin-top:26px;font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);line-height:1.6;padding-left:18px;border-left:3px solid currentColor}
+.quote span{color:var(--ink)}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.mini{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.mini b{display:block;font-size:16px;line-height:1.45}
+.mini p{font-size:14px;color:var(--body);margin-top:8px;line-height:1.7}
+.mini .mono{display:block;margin-bottom:8px}
+.mini a{font-size:13px;color:var(--mute)}
+.sidehead{margin-top:28px;font-size:13px;color:var(--mute)}
+
+/* video facades */
+.yt{position:relative;aspect-ratio:16/9;background:#222 center/cover no-repeat;border-radius:10px;overflow:hidden;cursor:pointer}
+.yt.v{aspect-ratio:9/16}
+.mini .yt{margin-top:12px}
+.yt.list{background:linear-gradient(135deg,var(--a3),#4b4ae6)}
+/* arriving from the orbit page: the project glows once so the eye lands on it */
+.arrive{animation:arrive 2.4s ease-out}
+@keyframes arrive{0%,30%{box-shadow:0 0 0 2px var(--hl,#8b5cf6),0 0 40px rgba(139,92,246,.35)}100%{box-shadow:0 0 0 2px transparent,0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.arrive{animation:none;outline:2px solid #8b5cf6}}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
+.yt .pl{position:absolute;left:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;color:#fff;font-size:14px}
+.yt .pl::before{content:"";width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9) no-repeat 56% 50%/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M0 0l10 6-10 6z' fill='%23151417'/%3E%3C/svg%3E")}
+.yt.playing{cursor:default}.yt.playing::after{display:none}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.cap{font-size:13.5px;color:var(--mute);margin-top:10px}
+
+/* AI act: strip of works from version A */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.work{text-decoration:none}
+.work img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;transition:transform .4s}
+.work:hover img{transform:translateY(-4px)}
+.work b{display:block;margin-top:12px;font-size:15.5px}
+.work span{font-size:13px;color:var(--mute)}
+.more{display:inline-flex;margin-top:28px;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* resume */
+.cv{padding:clamp(80px,10vw,140px) 0;background:var(--paper2);border-top:1px solid var(--line)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+.cv h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,46px)}
+.cv .portrait{width:100%;max-width:300px;border-radius:12px;margin-top:28px}
+.cv .who{margin-top:18px;font-size:15px;color:var(--body)}
+.cv .who a{color:var(--ink)}
+.line{position:relative;margin-top:8px}
+.line li{list-style:none;display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line .y{font-family:var(--mono);font-size:13px;color:var(--mute);padding-top:3px}
+.line b{font-size:17px}
+.line p{font-size:14.5px;color:var(--body);margin-top:4px}
+.line i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.skillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.skillgrid h4{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.04em;margin-bottom:10px}
+.skillgrid ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skillgrid li{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+footer{padding:32px 0 48px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink)}
+
+@media (max-width:860px){
+  .bar .me span{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .case{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr 1fr}
+  .cvgrid{grid-template-columns:1fr}
+  .skillgrid{grid-template-columns:1fr}
+  .line li{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="#top">賴志成 <span>Isaac Lai</span></a>
+    <nav aria-label="章節">
+      <a href="#act1">劇場</a><a href="#act2">紀錄片</a><a href="#act3">製作統籌</a><a href="#act4">AI 影音</a><a href="#cv">簡歷</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="mono">Director · Producer · AI Video — 2002–2026</div>
+    <h1>空間，讓事情發生。</h1>
+    <p class="lead">我的工作一直在現場：劇場的裝台、場館的工程、拍攝的收工，到現在用 AI 做影像。四段經歷看起來跳，做的是同一件事：把一個案子從無到有辦成。</p>
+    <div class="stats">
+      <div><b>2002</b><span>從劇場後台開始</span></div>
+      <div><b>2 度</b><span>代表台灣赴 Avignon OFF</span></div>
+      <div><b>20+ 場</b><span>工程紀錄片深度專訪</span></div>
+      <div><b>首獎</b><span>Introversify 2025 AI 短片</span></div>
+    </div>
+    <div class="pick">
+      <p>依你在找的職缺，直接跳到相關章節：</p>
+      <div class="chips">
+        <a href="#act1"><i style="background:var(--a1)"></i>展演技術・現場統籌</a>
+        <a href="#act2"><i style="background:var(--a2)"></i>紀錄片・訪談拍攝</a>
+        <a href="#act3"><i style="background:var(--a3)"></i>製作統籌・團隊管理</a>
+        <a href="#act4"><i style="background:var(--a4)"></i>AI 影音・行銷影片</a>
+        <a class="orb" href="orbit.html">用軌道星球瀏覽 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 1 -->
+<section class="act" id="act1">
+  <div class="wrap">
+    <div class="no" style="color:var(--a1)">第一幕 · 劇場</div>
+    <h2>讓空間運轉</h2>
+    <div class="yrs">2002–2012　河床劇團　團長／舞台製作／展演統籌</div>
+    <p class="thesis">我不是從內容創作轉過來的，起點是後台：從搭佈景學起，跑過國家戲劇院、文化中心、禮堂、體育場，學會每一種場地的懸吊、投影與動線。</p>
+    <div class="skills"><span>展演統籌</span><span>技術執行</span><span>進場協調</span><span>跨國巡演</span><span>預算與物流</span></div>
+  </div>
+</section>
+<section class="cases">
+  <div class="wrap">
+    <article id="p-car" class="case">
+      <div>
+        <div class="tag" style="color:var(--a1)">Case 01</div>
+        <h3>把一台車運進美術館之前</h3>
+        <div class="src">河床劇團 開房間計畫 · 臺北市立美術館「真真：當代超常經驗」展 · 展演統籌</div>
+        <div class="big" style="color:var(--a1)">1 台車<small>完整運進美術館展場</small></div>
+      </div>
+      <div>
+        <dl class="steps">
+          <div><dt>問題</dt><dd>導演要一台真車進美術館展場演出。</dd></div>
+          <div><dt>做法</dt><dd>先估算車重、貨梯載重與車身尺寸；請車廠拆除引擎減重，處理殘油與電瓶；與館方確認進場許可、時段與安全條件。</dd></div>
+          <div><dt>結果</dt><dd>車順利進場，演出如期。</dd></div>
+        </dl>
+        <p class="quote" style="color:var(--a1)"><span>能不能進，是先算出來的，不是試出來的。</span></p>
+      </div>
+    </article>
+    <article id="p-avignon" class="case">
+      <div>
+        <div class="tag" style="color:var(--a1)">Case 02</div>
+        <h3>亞維儂，一個月的日夜巡演</h3>
+        <div class="src">法國 Avignon OFF 外亞維儂藝術節 2008、2009 · 通過甄選代表台灣 · 團長／技術統籌</div>
+        <div class="big" style="color:var(--a1)">800+<small>同期參演節目</small></div>
+      </div>
+      <div>
+        <dl class="steps">
+          <div><dt>問題</dt><dd>一個月、每日演出，同一座劇場要和其他五團共用。</dd></div>
+          <div><dt>做法</dt><dd>盤點道具與技術需求，為空運重新減重；與共用劇場的各團協調檔期、空間與快速換台流程；安排演出期間的人員與食宿；每晚演出後上街以法文宣傳。</dd></div>
+          <div><dt>結果</dt><dd>兩度代表台灣，各完成一個月的演出檔期。</dd></div>
+        </dl>
+      </div>
+    </article>
+    <p class="sidehead">同一時期</p>
+    <div class="side">
+      <div id="p-room" class="mini"><span class="mono">2011</span><b>開房間戲劇節（The “Just for You” Festival）</b><p>一對一的沉浸式演出，參與導演作品。入圍第十屆台新藝術獎十大表演藝術決選。</p></div>
+      <div id="p-cloudgate" class="mini"><span class="mono">役畢後</span><b>雲門舞集技術部門培訓</b><p>從排練、道具佈景修整到進場裝台、run show；之後在表演工作坊、明華園、屏風表演班擔任技術執行。</p></div>
+      <div id="p-tour" class="mini"><span class="mono">巡演</span><b>法國・新加坡・日本・德國</b><p>隨河床劇團海外巡演，與當地劇場工作者交流技術與觀念；並赴美國 Grinnell College 駐校。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 2 -->
+<section class="act" id="act2">
+  <div class="wrap">
+    <div class="no" style="color:var(--a2)">第二幕 · 紀錄片</div>
+    <h2>在別人的空間裡找故事</h2>
+    <div class="yrs">2013–2017　光耀科技傳播　攝影師／專案導演</div>
+    <p class="thesis">在興建中的工地與仍在營運的場館之間工作四年。要先看懂工程，才問得到位，也才知道什麼時候該出機。</p>
+    <div class="skills"><span>紀錄片導演</span><span>訪綱撰寫</span><span>長期跟拍</span><span>縮時攝影</span><span>拍攝與剪輯</span></div>
+  </div>
+</section>
+<section class="cases">
+  <div class="wrap">
+    <article id="p-tpac" class="case">
+      <div>
+        <div class="tag" style="color:var(--a2)">Case 03</div>
+        <h3>大型劇院工程的無濾鏡紀錄</h3>
+        <div class="src">臺北表演藝術中心公共工程紀錄片 · 專案導演／拍攝／剪輯</div>
+        <div class="big" style="color:var(--a2)">20+ 場<small>工程角色深度專訪</small></div>
+      </div>
+      <div>
+        <dl class="steps">
+          <div><dt>訪談</dt><dd>主持與監造建築師、競圖評審、結構與聲學顧問、鋼構與帷幕工程師、承包商、安裝工班。</dd></div>
+          <div><dt>待命</dt><dd>颱風前後在高樓鷹架上，從工班視角拍攝波浪玻璃加固，以及風災後玻璃破裂的處理。</dd></div>
+          <div><dt>縮時</dt><dd>依工序記錄隔震器、鋼構吊裝、帷幕外牆、劇場設備安裝，勘察架機點並擬定拍攝時程與鏡位。</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article id="p-ntch" class="case">
+      <div>
+        <div class="tag" style="color:var(--a2)">Case 04</div>
+        <h3>從日常演出到設備翻修</h3>
+        <div class="src">兩廳院年度紀錄片 · 國家音樂廳修繕 · 國家戲劇院舞台設備更新 · 拍攝／剪輯</div>
+        <div class="big" style="color:var(--a2)">9 個月<small>國家戲劇院工程全紀錄</small></div>
+        <p class="quote" style="color:var(--a2)"><span>我拍過管風琴被一根一根拆下來、編號、再裝回去。維護場館的人，幾乎不會被看見。</span></p>
+      </div>
+      <div>
+        <div class="yt" data-yt="_fZLTcH8xrM"><div class="pl">國家戲劇院整修工程</div></div>
+        <p class="cap">紀錄片導演／攝影。</p>
+        <div id="p-talks" style="margin-top:22px">
+          <div class="yt" data-yt="hhUrS5js8gI"><div class="pl">兩廳院年度紀錄片與名家專訪</div></div>
+          <p class="cap">兩廳院 30 週年名家專訪：導演、音樂家、作曲家，訪綱由我擬定。</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ACT 3 -->
+<section class="act" id="act3">
+  <div class="wrap">
+    <div class="no" style="color:var(--a3)">第三幕 · 製作統籌</div>
+    <h2>整合跨障別職能，轉型影片部門</h2>
+    <div class="yrs">2018–2025　新生命資訊服務　副總經理／影片部主管</div>
+    <p class="thesis">帶影片部，統籌品牌與社群影像；公部門標案由公司承接，我負責拍攝執行與後製統籌。重點常常不是拍，而是讓每個人都放在對的位置。</p>
+    <div class="skills"><span>團隊分工</span><span>跨縣市排程</span><span>後製統籌</span><span>客戶溝通</span><span>AI 影片研發</span></div>
+  </div>
+</section>
+<section class="cases">
+  <div class="wrap">
+    <article id="p-trilogy" class="case">
+      <div>
+        <div class="tag" style="color:var(--a3)">Case 05</div>
+        <h3>生命故事微電影三部曲</h3>
+        <div class="src">脊髓損傷傷友生命故事改編 · 執行編導（部分導演、部分製片）</div>
+        <div class="big" style="color:var(--a3)">15 位<small>傷友依障別與專長分配劇組職務</small></div>
+      </div>
+      <div>
+        <dl class="steps">
+          <div><dt>問題</dt><dd>總經理希望身障同事打破刻板印象，不只被拍，而是能做設計與影像後製。</dd></div>
+          <div><dt>做法</dt><dd>整合不同障別傷友的職能，用電影劇組的分工重新配置：輪椅使用者負責後製，其他夥伴在現場支援，再搭配外部劇組，半年內從開拍走到上映。</dd></div>
+          <div><dt>結果</dt><dd>三部片在社會企業十週年活動播映，公司其後成立影片部門。</dd></div>
+        </dl>
+        <div class="yt" data-yt="B3sOXysTgRI" style="margin-top:22px"><div class="pl">《玉米濃湯》</div></div>
+      </div>
+    </article>
+    <article id="p-yanxing" class="case">
+      <div>
+        <div class="tag" style="color:var(--a3)">Case 06</div>
+        <h3>《雁行千里》政策宣導片</h3>
+        <div class="src">內政部戶政政策宣導影片 · 公司承接標案，我負責拍攝執行／後製統籌</div>
+        <div class="big" style="color:var(--a3)">7 位<small>縣市首長專訪</small></div>
+      </div>
+      <div>
+        <dl class="steps">
+          <div><dt>做法</dt><dd>專訪七位縣市首長與國籍殊勳的外籍歸化人士；跨縣市排程，與各地戶政窗口協調場地與時間；多地素材、多條訪談線的後製統籌。</dd></div>
+          <div><dt>結果</dt><dd>完成全案拍攝與後製。</dd></div>
+        </dl>
+        <p class="quote" style="color:var(--a3)"><span>首長的時間以十分鐘為單位給，現場不能出錯。</span></p>
+      </div>
+    </article>
+    <p class="sidehead">同一時期</p>
+    <div class="side">
+      <div id="p-newlife" class="mini"><span class="mono">訪談拍攝</span><b>一個機會 一個新生命</b><p>訪談拍攝作品。</p><div class="yt" data-yt="IXgIni2u2Yg"><div class="pl">播放</div></div></div>
+      <div id="p-chiayi" class="mini"><span class="mono">影視協拍</span><b>嘉義縣文化觀光局系列紀錄</b><p>拍攝執行／後製統籌。</p><div class="yt" data-list="PLOMECLaRLAIClSpI5HHg27TlaU8DZbN_8" data-poster="https://i.ytimg.com/vi/YJVi24Dgz7k/maxresdefault.jpg"><div class="pl">播放清單・9 支</div></div></div>
+      <div id="p-usad" class="mini"><span class="mono">專案窗口</span><b>美國大學廣告投放</b><p>客戶：美國加州白水中醫藥大學，含招生與附設中醫診所廣告。規劃關鍵字、GDN、YouTube 三管道素材；投放由外部代操商執行，我負責銜接業主與團隊、整理成效並定期回報。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 4 -->
+<section class="act" id="act4">
+  <div class="wrap">
+    <div class="no" style="color:var(--a4)">第四幕 · AI 影音</div>
+    <h2>用新工具擴大可能</h2>
+    <div class="yrs">新生命任內主導 AI 影片研發 → 2025–2026 種子創意事務所 製作總監</div>
+    <p class="thesis">前面二十年練的鏡頭、節奏與現場判斷，現在用來控制 AI：角色、場景、動態、旁白都能生成，但要拍什麼、怎麼剪，還是導演的事。</p>
+    <div class="skills"><span>Seedance・Veo・Kling</span><span>Codex × HyperFrames</span><span>HeyGen 數位分身</span><span>AI 課程製作</span><span>行銷短影音</span></div>
+  </div>
+</section>
+<section class="cases">
+  <div class="wrap">
+    <div class="works">
+      <a class="work" href="../index.html#caseA"><img src="../hero-02.jpg" alt="星展環星匯 APP 引導影片" loading="lazy"><b>星展環星匯 APP 情境引導</b><span>產品引導・4 支＋Case Study</span></a>
+      <a class="work" href="../index.html#caseB"><img src="../thumb-trust.jpg" alt="私校退撫儲金宣導短影音" loading="lazy"><b>私校退撫儲金導流短影音</b><span>服務宣導・角色與場景生成</span></a>
+      <a class="work" href="../index.html#narrative"><img src="../hero-float.jpg" alt="浮城 The Floating City" loading="lazy"><b>浮城｜The Floating City</b><span>AI 敘事短片</span></a>
+      <a class="work" href="../index.html#image"><img src="../book-art.jpg" alt="蔡康永的情商課 3 書封插畫" loading="lazy"><b>蔡康永的情商課 3 書封</b><span>AI 圖像</span></a>
+    </div>
+    <div id="p-award" class="case" style="margin-top:48px">
+      <div>
+        <div class="tag" style="color:var(--a4)">Award</div>
+        <h3>Introversify 2025「動物狂想曲」AI 短片創作比賽 首獎</h3>
+        <div class="src">另獲同年「我的 AI 男／女友」第二名</div>
+      </div>
+      <div><div class="yt" data-yt="MZJMG6C01KQ"><div class="pl">動物狂想曲・首獎作品</div></div></div>
+    </div>
+    <a class="more" href="../index.html">看完整 AI 作品集與製作說明 →</a>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="cv" id="cv">
+  <div class="wrap cvgrid">
+    <div>
+      <h2>簡歷</h2>
+      <img class="portrait" src="portrait.jpg" alt="賴志成照片" loading="lazy">
+      <p class="who">賴志成 Isaac Lai<br>東吳大學 國際貿易系（2007）<br><a href="mailto:isaaac1981@gmail.com">isaaac1981@gmail.com</a></p>
+    </div>
+    <div>
+      <ol class="line">
+        <li><span class="y">2025–2026</span><div><b><i style="background:var(--a4)"></i>種子創意事務所｜製作總監</b><p>AI 課程設計製作（數位分身、IP 宣傳）；星展銀行「星展環星匯」APP 影音設計製作。</p></div></li>
+        <li><span class="y">2018–2025</span><div><b><i style="background:var(--a3)"></i>新生命資訊服務｜副總經理・影片部主管</b><p>統籌品牌與社群影像；公部門標案影片製作（內政部、嘉義縣文化觀光局）；主導 AI 生成影片研發。</p></div></li>
+        <li><span class="y">2013–2017</span><div><b><i style="background:var(--a2)"></i>光耀科技傳播｜攝影師・專案導演</b><p>臺北表演藝術中心公共工程紀錄片；兩廳院年度紀錄片；國家音樂廳修繕；國家戲劇院舞台設備更新全紀錄。</p></div></li>
+        <li><span class="y">2002–2012</span><div><b><i style="background:var(--a1)"></i>河床劇團｜團長・舞台製作・展演統籌</b><p>文化部年度扶植團隊；代表台灣參加 Avignon OFF（2008、2009）；入圍第十屆台新藝術獎十大表演藝術決選（2011）。</p></div></li>
+      </ol>
+      <div class="skillgrid">
+        <div><h4>硬技能</h4><ul><li>導演・攝影・剪輯</li><li>紀錄片與專訪</li><li>縮時攝影</li><li>2D 動態</li><li>AI 影像生成</li><li>HeyGen 數位分身</li><li>舞台技術・懸吊・投影</li></ul></div>
+        <div><h4>軟技能</h4><ul><li>展演與現場統籌</li><li>跨單位協調</li><li>團隊分工設計</li><li>客戶溝通與回報</li><li>課程設計</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>賴志成 Isaac Lai · 空間，讓事情發生</span>
+    <span><a href="../index.html">AI 作品集</a>　·　<a href="../b/index.html">星展專案頁</a>　·　<a href="orbit.html">軌道星球</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  // YouTube facades: thumbnail first, one player at a time
+  const ONLINE = /^https?:$/.test(location.protocol);   // YouTube will not play inside a local file:// page
+  const label = el => el.dataset.label;
+  const play = (el, preview) => {
+    if (el.classList.contains('playing')) return;
+    const id = el.dataset.yt, list = el.dataset.list;
+    if (!ONLINE) { window.open(list ? `https://www.youtube.com/playlist?list=${list}` : `https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
+    document.querySelectorAll('.yt.playing').forEach(o => { o.classList.remove('playing'); o.innerHTML = label(o); });
+    el.classList.add('playing');
+    const q = `autoplay=1&rel=0&playsinline=1${preview ? '&mute=1' : ''}`;
+    el.innerHTML = `<iframe src="https://www.youtube.com/embed/${list ? 'videoseries?list=' + list + '&' : id + '?'}${q}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  };
+  document.querySelectorAll('.yt').forEach(el => {
+    el.dataset.label = el.innerHTML;
+    if (el.dataset.poster) el.style.backgroundImage = `url(${el.dataset.poster})`;
+    else if (el.dataset.yt) el.style.backgroundImage = `url(https://i.ytimg.com/vi/${el.dataset.yt}/hqdefault.jpg)`; else el.classList.add('list');
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    el.addEventListener('click', () => play(el));
+    el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !el.classList.contains('playing')) { e.preventDefault(); play(el); } });
+  });
+
+  // arriving with #p-… (from the orbit page): land on that project, light it up, start its video as a muted preview
+  const arrive = () => {
+    const t = location.hash.startsWith('#p-') && document.getElementById(location.hash.slice(1)); if (!t) return;
+    const de = document.documentElement, sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto';   // land instantly, no long glide
+    t.scrollIntoView({ block: 'center' }); de.style.scrollBehavior = sb;
+    t.classList.remove('arrive'); void t.offsetWidth; t.classList.add('arrive');
+    const v = t.querySelector('.yt'); if (v && ONLINE) play(v, true);
+  };
+  addEventListener('hashchange', arrive);
+  if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive);
+
+  // highlight the chapter in the top bar
+  const links = [...document.querySelectorAll('.bar nav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  ['act1', 'act2', 'act3', 'act4', 'cv'].forEach(id => io.observe(document.getElementById(id)));
+}
+</script>
+
+<!-- came here from the orbit page (?from=orbit&p=…): offer a one-click way back to the same project -->
+<script>
+(() => {
+  const q = new URLSearchParams(location.search); if (q.get('from') !== 'orbit') return;
+  const a = document.createElement('a');
+  a.href = 'orbit.html#p=' + encodeURIComponent(q.get('p') || '');
+  a.textContent = '← 回到軌道';
+  a.setAttribute('aria-label', '回到軌道頁，打開剛才的專案');
+  a.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:14px;white-space:nowrap;' +
+    'padding:clamp(16px,1.7vw,24px) clamp(28px,3vw,44px);border-radius:999px;background:rgba(36,18,79,.92);color:#f6f1ff;border:2px solid rgba(176,124,255,.6);' +
+    'font:500 clamp(22px,2.2vw,30px)/1 "Noto Sans TC",-apple-system,"PingFang TC",sans-serif;text-decoration:none;letter-spacing:.04em;' +
+    'box-shadow:0 10px 30px rgba(20,8,50,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)';
+  document.body.append(a);
+})();
+</script>
+</body>
+</html>

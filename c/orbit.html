@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>An Orbit Showreel of Isaac｜賴志成 影像作品集</title>
+<meta name="description" content="劇場・紀錄片・AI 影音｜2002–2026。拖曳翻轉、點星球變成時間軸。">
+<meta property="og:title" content="An Orbit Showreel of Isaac｜賴志成 影像作品集">
+<meta property="og:image" content="https://isaaac1981-lai.github.io/ai-works/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   calm and playful; every comet is a real project
+  IDEA    an orrery you can tilt like a map: four eras circle one planet, each project a comet with a soft trail
+  PICTURE deep indigo field, thick translucent rings, gradient comet tails with white heads (illustration, not sci-fi)
+  COLOUR  indigo #24124f; tails amber→rose, cyan→blue, rose→violet, violet→cyan
+  TYPE    Noto Serif TC title, Noto Sans TC labels, IBM Plex Mono years
+*/
+:root{--bg:#24124f;--ink:#f6f1ff;--mute:#b9a9e6;--line:rgba(255,255,255,.14);--panel:rgba(32,17,74,.92);
+  --serif:"Noto Serif TC",serif;--sans:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 54%,#30196a 0%,#1b0d3f 80%) fixed,#1b0d3f;color:var(--ink);font:15px/1.7 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #6fe7f7;outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+/* depth of field: a blurred copy sits underneath, the sharp scene on top is masked to a focus band around the planet */
+#cvb{filter:blur(var(--dof,3px));pointer-events:none}
+#cv{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#cl{pointer-events:none;z-index:2}
+
+canvas.hot{cursor:pointer}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px clamp(16px,3vw,36px);pointer-events:none;z-index:3}
+.top>*{pointer-events:auto}
+.title .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--mute)}
+.title h1{font-family:var(--serif);line-height:1.2}
+.title h1 .en{display:block;font-size:clamp(22px,2.6vw,34px)}
+.title h1 .zh{display:block;font-size:clamp(17px,1.75vw,23px);font-weight:600;letter-spacing:.16em;margin-top:6px;color:#e9ddff}
+.title p{font-size:14px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.top nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font:13px var(--sans);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(36,18,79,.55);color:var(--ink);cursor:pointer;min-height:38px}
+.pill:hover{border-color:rgba(255,255,255,.4)}
+.pill[aria-pressed=true]{background:rgba(255,255,255,.14)}
+.legend{position:fixed;left:clamp(16px,3vw,36px);bottom:22px;z-index:3;display:grid;gap:6px}
+.legend button{display:flex;align-items:center;gap:10px;background:rgba(36,18,79,.6);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:8px 14px;font:14px var(--sans);cursor:pointer;text-align:left;min-height:40px}
+.legend button i{width:22px;height:6px;border-radius:3px}
+.legend button span{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-left:auto;padding-left:14px}
+.legend button[aria-pressed=true]{border-color:rgba(255,255,255,.6)}
+.hint{position:fixed;right:clamp(16px,3vw,36px);bottom:26px;z-index:3;font-size:12.5px;color:var(--mute);text-align:right;line-height:1.8}
+.tip{position:fixed;z-index:4;pointer-events:none;padding:6px 12px;border-radius:10px;background:rgba(20,10,48,.85);border:1px solid var(--line);font-size:13.5px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;white-space:nowrap}
+.tip b{font-weight:500}.tip span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:8px}
+.scrim{position:fixed;inset:0;z-index:5;background:rgba(16,7,40,.3);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;left:50%;top:50%;z-index:6;width:min(760px,calc(100% - 32px));max-height:min(88vh,860px);overflow-y:auto;
+  background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:30px 32px 32px;
+  box-shadow:0 30px 80px rgba(8,2,30,.55);opacity:0;pointer-events:none;
+  transform:translate(calc(-50% + var(--fx,0px)),calc(-50% + var(--fy,0px))) scale(.12);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.panel.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.panel .x{position:absolute;top:16px;right:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(14,6,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font-size:18px;cursor:pointer}
+.media{position:relative;margin:-30px -32px 22px;border-radius:22px 22px 0 0;overflow:hidden;background:#0d0620}
+.media[hidden]{display:none}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:center;overflow:hidden;margin:0}
+.slide .bg{position:absolute;inset:-20px;background:center/cover no-repeat;filter:blur(22px) saturate(1.2);opacity:.55}
+.slide .fr{position:absolute;inset:0;margin:auto;height:100%;width:100%}
+.slide.v .fr{width:auto;aspect-ratio:9/16}
+.slide img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:#1a0d3d center/cover no-repeat;color:#fff}
+.play::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23281257'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .2s}
+.play:hover::after{transform:scale(1.08)}
+.play .pl{display:none}
+.slide figcaption{display:none}
+.slide.on-play figcaption,.slide:has(.play) figcaption{display:none}
+.mnav{position:absolute;top:calc(50% - 23px);width:42px;height:42px;margin-top:-21px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,6,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.mnav.prev{left:12px}.mnav.next{right:12px}
+.mnav:disabled{opacity:0;pointer-events:none}
+.mcap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:#140a30;border-bottom:1px solid var(--line);font-size:14px;color:#efe8ff;min-height:46px}
+.mcap .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar{display:flex;align-items:center;gap:7px;flex:none}
+.mbar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .25s}
+.mbar i.on{width:18px;border-radius:3px;background:#fff}
+.mcount{position:absolute;top:16px;left:16px;z-index:2;font:12px var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:rgba(14,6,34,.55);color:#fff}
+.panel .tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.panel .head{display:flex;align-items:center;gap:14px;margin-top:12px;padding-right:44px}
+.panel .mini{flex:none;width:76px;height:52px}
+.panel h2{font-family:var(--serif);font-size:26px;line-height:1.35}
+.panel .sub{font-size:13.5px;color:var(--mute);margin-top:10px}
+.panel .big{margin-top:22px;font-family:var(--serif);font-size:44px;line-height:1}
+.panel .big:empty{display:none}
+.panel .big small{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:6px}
+.panel .desc{margin-top:18px;font-size:15px;color:#e6defa}
+.panel .desc:empty{display:none}
+.panel .links{display:grid;gap:10px;margin-top:24px}
+.panel .links a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14.5px}
+.panel .links a:hover{border-color:rgba(255,255,255,.5)}
+.list{position:fixed;left:-9999px;top:0}
+.list:focus-within{left:clamp(16px,3vw,36px);top:120px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;max-height:70vh;overflow:auto}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:14px var(--sans);padding:6px 8px;border-radius:8px;cursor:pointer}
+@media (max-width:760px){
+  .title p{font-size:11.5px;margin-top:4px;white-space:nowrap;letter-spacing:0}
+  .title h1 .en{font-size:19px;line-height:1.3}
+  .title h1 .en span{display:block}
+  .title h1 .zh{font-size:15px;margin-top:4px}
+  .top nav{max-width:150px}
+  .top nav .pill{padding:6px 10px;min-height:34px}
+  .legend{left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr}
+  .legend button span{display:none}
+  .hint{display:none}
+  .panel{padding:24px 20px 24px}
+  .media{margin:-24px -20px 18px}
+  .track.hasv .slide{aspect-ratio:4/5}
+  .mnav{width:36px;height:36px;margin-top:-18px}
+  .panel h2{font-size:21px}
+  .panel .mini{width:60px;height:42px}
+  .panel .big{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.panel,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cvb" aria-hidden="true"></canvas>
+<canvas id="cv" aria-label="四條軌道環繞一顆星球，每顆彗星是一個專案。可拖曳翻轉，點中央星球切換成時間軸。"></canvas>
+<canvas id="cl" aria-hidden="true"></canvas>
+
+<div class="top">
+  <div class="title">
+    <h1><span class="en">An Orbit Showreel <span>of Isaac</span></span><span class="zh">賴志成 影像作品集</span></h1>
+    <p>劇場・紀錄片・AI 影音｜2002–2026</p>
+  </div>
+  <nav>
+    <button class="pill" id="snd" type="button" aria-pressed="true">音效 開</button>
+    <button class="pill" id="reset" type="button">回正視角</button>
+    <a class="pill" href="index.html">章節版</a>
+  </nav>
+</div>
+
+<div class="legend" id="legend" aria-label="軌道"></div>
+<div class="hint">拖曳翻轉・滾輪縮放<br>點中央星球，切換成時間軸</div>
+<div class="tip" id="tip"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+  <button class="x" id="px" type="button" aria-label="關閉">✕</button>
+  <div class="media" id="pmedia" hidden></div>
+  <div class="tag" id="ptag"></div>
+  <div class="head"><span id="pmini"></span><h2 id="ptitle"></h2></div>
+  <div class="sub" id="psub"></div>
+  <div class="big" id="pbig"></div>
+  <p class="desc" id="pdesc"></p>
+  <div class="links" id="plinks"></div>
+</aside>
+<div class="list" id="list" aria-label="專案清單"></div>
+
+<script>
+{
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+// what opens inside a project card. Only material that is already published (YouTube) or already on the site.
+const V = (id, cap, o = {}) => ({ yt: id, cap, ...o });
+const DOC = {
+  '車進北美館': 'index.html#p-car', 'Avignon OFF': 'index.html#p-avignon', '開房間戲劇節': 'index.html#p-room', '雲門技術培訓': 'index.html#p-cloudgate',
+  '北藝中心工程': 'index.html#p-tpac', '國家戲劇院整修': 'index.html#p-ntch', '國家音樂廳修繕': 'index.html#p-ntch', '兩廳院專訪': 'index.html#p-talks',
+  '微電影三部曲': 'index.html#p-trilogy', '一個機會 一個新生命': 'index.html#p-newlife', '內政部宣導片': 'index.html#p-yanxing',
+  '嘉義文觀局': 'index.html#p-chiayi', '美國大學廣告投放': 'index.html#p-usad',
+  '星展環星匯': '../index.html#caseA', '退撫儲金': '../index.html#caseB', '浮城': '../index.html#narrative',
+  '動物狂想曲': 'index.html#p-award', '書封插畫設計': '../index.html#image',
+};
+const MEDIA = {
+  '國家戲劇院整修': [V('_fZLTcH8xrM', '國家戲劇院整修工程')],
+  '微電影三部曲': [V('B3sOXysTgRI', '《玉米濃湯》')],
+  '一個機會 一個新生命': [V('IXgIni2u2Yg', '一個機會 一個新生命（訪談拍攝）')],
+  '嘉義文觀局': [{ list: 'PLOMECLaRLAIClSpI5HHg27TlaU8DZbN_8', cap: '嘉義縣文化觀光局系列（播放清單・9 支）', poster: 'https://i.ytimg.com/vi/YJVi24Dgz7k/maxresdefault.jpg' }],
+  '星展環星匯': [V('bNQGb0HoAt4', '情境引導 Case Film', { poster: '../dbs-case-poster.jpg' }),
+    V('7fcpRDxxbNY', '01 新增受款人', { poster: '../film-01.jpg', v: 1 }), V('E6PpOcFwZis', '02 換匯＋大額申報', { poster: '../film-02.jpg', v: 1 }),
+    V('NQi1dOEU_TQ', '03 忘記密碼', { poster: '../film-03.jpg', v: 1 }), V('n7KlZ7ppszI', '04 開始國外匯款', { poster: '../film-04.jpg', v: 1 })],
+  '退撫儲金': [V('PS11Ih4QeeA', '01 如何規劃安養信託', { poster: '../thumb-trust.jpg', v: 1 }), V('Cy55UwkYrpw', '02 自己的退休金，登入自己看', { poster: '../thumb-login.jpg', v: 1 })],
+  '浮城': [V('5-lhPtfSwpg', '浮城｜The Floating City')],
+  '動物狂想曲': [V('MZJMG6C01KQ', '動物狂想曲・首獎作品')],
+  '兩廳院專訪': [V('hhUrS5js8gI', '兩廳院年度紀錄片與名家專訪')],
+  '書封插畫設計': [{ img: '../book-art.jpg', cap: '書封插畫原圖' }, { img: '../book-cover.jpg', cap: '出版書封' }],
+};
+// c0 → c1 is each orbit's comet-tail gradient; note/wave is its hover sound
+const ORBITS = [
+  { id:'act1', name:'劇場', years:'2002–2012', c0:'#ffb35c', c1:'#f0508c', note:261.63, wave:'marimba', period:26, nodes:[
+    { t:'車進北美館', y:2013, title:'把一台車運進美術館之前', sub:'河床劇團 開房間計畫・北美館「真真：當代超常經驗」・展演統籌', big:['1 台車','完整運進美術館展場'], desc:'先估算車重、貨梯載重與車身尺寸；請車廠拆除引擎減重，處理殘油與電瓶；與館方確認進場許可、時段與安全條件。能不能進，是先算出來的，不是試出來的。' },
+    { t:'Avignon OFF', y:2008, title:'亞維儂，一個月的日夜巡演', sub:'2008、2009 通過甄選代表台灣・團長／技術統籌', big:['800+','同期參演節目'], desc:'同一座劇場與其他五團共用，協調檔期與快速換台；為空運重新減重；安排一個月的人員與食宿，每晚演出後上街以法文宣傳。' },
+    { t:'開房間戲劇節', y:2011, title:'The “Just for You” Festival', sub:'一對一沉浸式演出・參與導演作品', big:['2011','台新藝術獎十大決選入圍'], desc:'一次只給一位觀眾的演出，空間本身就是作品的一部分。' },
+    { t:'雲門技術培訓', y:2004, title:'雲門舞集技術部門培訓', sub:'役畢後入選・之後於表演工作坊、明華園、屏風表演班擔任技術執行', desc:'從排練、道具佈景修整到進場裝台、run show；跑過國家戲劇院、文化中心、禮堂、體育場，學大型投影、懸吊系統、聲光特效。' },
+  ]},
+  { id:'act2', name:'紀錄片', years:'2013–2017', c0:'#6fe7f7', c1:'#4b4ae6', note:329.63, wave:'bell', period:40, nodes:[
+    { t:'北藝中心工程', y:2014, title:'大型劇院工程的無濾鏡紀錄', sub:'臺北表演藝術中心公共工程紀錄片・專案導演／拍攝／剪輯', big:['20+ 場','工程角色深度專訪'], desc:'訪談建築師、評審、結構與聲學顧問、工程師與工班；颱風前後在鷹架上待命拍攝；依工序規劃縮時攝影的鏡位與時程。' },
+    { t:'國家戲劇院整修', y:2016, title:'國家戲劇院舞台設備更新', sub:'工程全紀錄・紀錄片導演／攝影', big:['9 個月','完整工程週期'], desc:'場館還在營運，外部團隊要照規矩才進得去。', links:[['觀看紀錄片', YT('_fZLTcH8xrM')]] },
+    { t:'國家音樂廳修繕', y:2015, title:'國家音樂廳修繕工程', sub:'座椅、舞台木地板、管風琴・拍攝／剪輯', desc:'我拍過管風琴被一根一根拆下來、編號、再裝回去。維護場館的人，幾乎不會被看見。' },
+    { t:'兩廳院專訪', y:2017, title:'兩廳院年度紀錄片與名家專訪', sub:'拍攝／剪輯・訪綱擬定', desc:'藝術家、導演、編舞家、設計群的專訪拍攝；記者會側拍；30 週年名家專訪。' },
+  ]},
+  { id:'act3', name:'製作統籌', years:'2018–2025', c0:'#f0508c', c1:'#8a3fd1', note:392.0, wave:'pluck', period:56, nodes:[
+    { t:'微電影三部曲', y:2018, title:'生命故事微電影三部曲', sub:'脊髓損傷傷友生命故事改編・執行編導（部分導演、部分製片）', big:['15 位','傷友依障別與專長分配劇組職務'], desc:'整合不同障別傷友的職能：輪椅使用者負責後製，其他夥伴在現場支援，再搭配外部劇組，半年內從開拍走到上映。三部片在社會企業十週年活動播映，公司其後成立影片部門。' },
+    { t:'內政部宣導片', y:2021, title:'《雁行千里》政策宣導片', sub:'內政部・公司承接標案，我負責拍攝執行／後製統籌', big:['7 位','縣市首長專訪'], desc:'跨縣市排程，與各地戶政窗口協調場地與時間。首長的時間以十分鐘為單位給，現場不能出錯。' },
+    { t:'一個機會 一個新生命', y:2019, title:'一個機會 一個新生命', sub:'訪談拍攝・新生命資訊服務' },
+    { t:'嘉義文觀局', y:2022, title:'嘉義縣文化觀光局系列紀錄', sub:'影視協拍・拍攝執行／後製統籌', links:[['播放清單', 'https://www.youtube.com/playlist?list=PLOMECLaRLAIClSpI5HHg27TlaU8DZbN_8']] },
+    { t:'美國大學廣告投放', y:2023, title:'美國加州白水中醫藥大學 廣告投放協作', sub:'專案窗口・素材規劃製作', desc:'客戶是美國加州白水中醫藥大學，含招生與附設中醫診所的廣告。規劃關鍵字、GDN、YouTube 三管道素材；投放由外部代操商執行，我負責銜接業主與團隊，整理成效資訊並定期向業主回報與調整。' },
+  ]},
+  { id:'act4', name:'AI 影音', years:'2025–2026', c0:'#b07cff', c1:'#6fe7f7', note:523.25, wave:'glass', period:74, nodes:[
+    { t:'星展環星匯', y:2025.6, title:'星展環星匯 APP 情境引導影片', sub:'影片製作・動態設計', desc:'客戶螢幕錄影 → 情境拆解 → 提示詞生成動態（Codex × HyperFrames）→ AI 旁白。' },
+    { t:'退撫儲金', y:2025.8, title:'私校退撫儲金導流短影音', sub:'角色・場景生成・動態設計', desc:'水豚老師與主播等所有角色、場景以 AI 生成，負責全片動態設計。' },
+    { t:'浮城', y:2025.4, title:'浮城｜The Floating City', sub:'AI 敘事短片', links:[['觀看影片', YT('5-lhPtfSwpg')]] },
+    { t:'動物狂想曲', y:2025.2, title:'Introversify 2025「動物狂想曲」', sub:'AI 短片創作比賽 首獎', big:['首獎','另獲「我的 AI 男／女友」第二名'], links:[['觀看作品', YT('MZJMG6C01KQ')]] },
+    { t:'書封插畫設計', y:2026, title:'蔡康永的情商課 3 書封插畫', sub:'AI 圖像' },
+  ]},
+];
+const ALL = ORBITS.flatMap(o => o.nodes.map(n => ({ o, n })));
+const ORDER = ALL.slice().sort((a, b) => a.n.y - b.n.y);
+
+const cv = document.getElementById('cv'), cx2 = cv.getContext('2d');
+const cvb = document.getElementById('cvb'), cxb = cvb.getContext('2d');   // blurred copy (out of focus)
+const cl = document.getElementById('cl'), cxl = cl.getContext('2d');     // labels: always sharp
+// frosted finish: a tile of fine light/dark specks, laid only over what is painted (rings, tails, planet)
+const GRAIN = (() => { const g = document.createElement('canvas'); g.width = g.height = 160; const c = g.getContext('2d'), d = c.createImageData(160, 160);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .5 ? 255 : 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 38; }
+  c.putImageData(d, 0, 0); return cx2.createPattern(g, 'repeat'); })();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, DPR, CX, CY, R0, narrow;
+
+// camera: yaw spins the system, elev tilts it (90° = straight down, 30° = default high angle)
+const DEF = { yaw: -.35, elev: .43, roll: .23, zoom: .93 };  // the opening angle: ~22° high, leaning left-high / right-low
+let booted = false, cam = { ...DEF }, vel = { yaw: 0, elev: 0 }, camTarget = null;
+// slow handheld drift on top of the user's view: the camera bobs between high and low angles and leans left/right.
+// It fades out the moment someone drags, and eases back in after a few idle seconds.
+let view = { yaw: cam.yaw, elev: cam.elev, roll: cam.roll, fit: 1 }, drift = 0, td = 0, tdRate = 1, lastTouch = -1e9;
+// taking the wheel: keep exactly what is on screen, then hand control over (no jump, no slide under the finger)
+const touch = () => { if (drift > .001) { cam.yaw = view.yaw; cam.elev = view.elev; cam.roll = view.roll; drift = 0; } lastTouch = performance.now(); };
+
+// orbit state
+const S = ORBITS.map((o, i) => ({ o, i, r: 0, nodes: o.nodes.map((n, k) => ({ n, off: k / o.nodes.length * Math.PI * 2 + i * .7, tail: .9 + ((k * 37) % 5) * .12, sx: 0, sy: 0, vis: 1 })) }));
+let t = 0, speed = 0, hover = null, focusId = null, mode = 0, modeT = 0;
+
+function size() {
+  DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; narrow = W < 760;
+  [cv, cvb, cl].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
+  cx2.setTransform(DPR, 0, 0, DPR, 0, 0); cxl.setTransform(DPR, 0, 0, DPR, 0, 0);
+  CX = W / 2; CY = narrow ? H * .47 : H * .54;
+  R0 = narrow ? Math.min(W * .42, H * .5) : Math.min(W * .36, H * .62);
+  S.forEach(s => s.r = R0 * (.45 + s.i * .185));
+  // phones are tall and narrow: start from a steeper view so the orbits are not squashed
+  const e0 = narrow ? 1.1 : .43, r0 = narrow ? .08 : .23, z0 = narrow ? 1 : .93;
+  if (DEF.elev !== e0 || DEF.roll !== r0) { DEF.elev = e0; DEF.roll = r0; DEF.zoom = z0; if (!booted) { cam.elev = e0; cam.roll = r0; cam.zoom = z0; } } booted = true;
+}
+
+// world (x, z on the orbit plane) → screen. elev = how high the camera sits above the plane
+// (≈30° by default: a slightly high angle, like a classic orrery illustration)
+function proj(x, z) {
+  const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw);
+  const xr = x * cy - z * sy, zr = x * sy + z * cy;
+  const far = zr * Math.cos(view.elev);            // + = away from viewer (drawn higher on screen)
+  const P = R0 * 6, k = P / (P + far) * cam.zoom * view.fit;
+  const u = xr * k, v = -zr * Math.sin(view.elev) * k, cr = Math.cos(view.roll), sr = Math.sin(view.roll);
+  return [CX + u * cr - v * sr, CY + u * sr + v * cr, far, k];
+}
+const mix = (a, b, f) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const r = (pa >> 16) + ((pb >> 16) - (pa >> 16)) * f, g = (pa >> 8 & 255) + ((pb >> 8 & 255) - (pa >> 8 & 255)) * f, bl = (pa & 255) + ((pb & 255) - (pa & 255)) * f;
+  return `${r | 0},${g | 0},${bl | 0}`; };
+const ease = x => x * x * (3 - 2 * x);
+
+// timeline slot for the planet-click view (horizontal on desktop, vertical on phones)
+function slot(rank) {
+  const f = rank / (ORDER.length - 1);
+  if (narrow) { const y0 = H * .2, y1 = H * .76; return [W * .3, y0 + f * (y1 - y0)]; }
+  return [W * .12 + 40 + f * (W * .76 - 40), H * .55];
+}
+
+// a comet tail as ONE filled ribbon with one gradient: no seams, no stripes
+function ribbon(pts, w0, w1, c0, c1, alpha) {
+  const n = pts.length, L = [], R = [];
+  for (let i = 0; i < n; i++) {
+    const p = pts[Math.max(0, i - 1)], q = pts[Math.min(n - 1, i + 1)];
+    let tx = q[0] - p[0], ty = q[1] - p[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const f = i / (n - 1), hw = (w0 + (w1 - w0) * f * f) * pts[i][3] / 2;
+    L.push([pts[i][0] - ty * hw, pts[i][1] + tx * hw]); R.push([pts[i][0] + ty * hw, pts[i][1] - tx * hw]);
+  }
+  const g = cx2.createLinearGradient(pts[0][0], pts[0][1], pts[n - 1][0], pts[n - 1][1]);
+  g.addColorStop(0, `rgba(${mix(c1, c1, 0)},0)`);
+  g.addColorStop(.45, `rgba(${mix(c1, c0, .35)},${.45 * alpha})`);
+  g.addColorStop(1, `rgba(${mix(c0, c0, 0)},${alpha})`);
+  cx2.fillStyle = g; cx2.beginPath();
+  L.forEach(([x, y], i) => i ? cx2.lineTo(x, y) : cx2.moveTo(x, y));
+  for (let i = n - 1; i >= 0; i--) cx2.lineTo(R[i][0], R[i][1]);
+  cx2.closePath(); cx2.fill();
+}
+
+// frosted finish on the planet body only (not the halo, not the orbits)
+function frost(x, y, r) {
+  cx2.save(); cx2.beginPath(); cx2.arc(x, y, r, 0, 7); cx2.clip();
+  cx2.globalCompositeOperation = 'source-atop'; cx2.fillStyle = GRAIN;
+  cx2.setTransform(1, 0, 0, 1, 0, 0); cx2.fillRect(0, 0, cv.width, cv.height); cx2.restore();
+}
+function draw() {
+  cx2.clearRect(0, 0, W, H); cxl.clearRect(0, 0, W, H);
+  const e = ease(modeT);
+
+  const [pp0x, pp0y, , pk] = proj(0, 0);
+  const [tx0, ty0] = narrow ? [W * .3, H * .2 - 50] : [W * .12, H * .55];
+  const PX = pp0x + (tx0 - pp0x) * e, PY = pp0y + (ty0 - pp0y) * e, PR = R0 * .23 * pk * (1 - e * .62);
+  planet = { x: PX, y: PY, r: PR };
+
+  // planet first; then everything on the orbit plane is clipped out of the planet's upper half
+  // (the plane's far side is up on screen, so whatever is there sits behind the planet)
+  drawPlanet(PX, PY, PR, e);
+  cx2.save();
+  if (e < .3) { cx2.beginPath(); cx2.rect(0, 0, W, H); const ro = view.roll * (1 - e); cx2.moveTo(PX + PR * .995 * Math.cos(ro), PY + PR * .995 * Math.sin(ro)); cx2.arc(PX, PY, PR * .995, ro, ro + Math.PI, true); cx2.closePath(); cx2.clip('evenodd'); }
+
+  // rings: one continuous path each
+  const ringA = 1 - e;
+  if (ringA > .01) S.forEach(s => {
+    const on = focusId === s.o.id, dim = focusId && !on ? .3 : 1;
+    [s.r + R0 * .095, s.r].forEach((rr, j) => {
+      const N = 180; cx2.beginPath();
+      let kk = 0;
+      for (let q = 0; q <= N; q++) { const a = q / N * Math.PI * 2, [x, y, , k] = proj(rr * Math.cos(a), rr * Math.sin(a)); kk += k; q ? cx2.lineTo(x, y) : cx2.moveTo(x, y); }
+      kk /= N + 1;
+      if (j === 0) { cx2.strokeStyle = `rgba(120,90,210,${.1 * ringA * dim})`; cx2.lineWidth = 5 * kk; }
+      else if (on) { cx2.strokeStyle = `rgba(${mix(s.o.c0, s.o.c1, .5)},${.7 * ringA})`; cx2.lineWidth = 15 * kk; cx2.shadowColor = `rgba(${mix(s.o.c0, s.o.c1, .5)},.8)`; cx2.shadowBlur = 18; }
+      else { cx2.strokeStyle = `rgba(130,96,230,${.24 * ringA * dim})`; cx2.lineWidth = 13 * kk; }
+      cx2.stroke(); cx2.shadowBlur = 0;
+    });
+  });
+
+  // comets
+  const heads = [];
+  S.forEach(s => {
+    const dim = focusId && focusId !== s.o.id ? .3 : 1;
+    s.nodes.forEach(nd => {
+      const a = nd.off + t * (Math.PI * 2 / s.o.period);
+      let [hx, hy, hf, hk] = proj(s.r * Math.cos(a), s.r * Math.sin(a));
+      const [tx, ty] = slot(ORDER.findIndex(z => z.n === nd.n));
+      hx += (tx - hx) * e; hy += (ty - hy) * e; hf *= 1 - e; hk = hk + (1 - hk) * e;
+      nd.sx = hx; nd.sy = hy; nd.k = hk; nd.far = hf; nd.dim = dim;
+      nd.hidden = e < .3 && (hx - PX) * Math.sin(view.roll) - (hy - PY) * Math.cos(view.roll) > 0 && Math.hypot(hx - PX, hy - PY) < PR;
+      const tail = nd.tail * (1 - e);
+      if (tail > .02) {
+        const N = 48, pts = [];
+        for (let q = 0; q <= N; q++) { const aa = a - tail * (1 - q / N); pts.push(proj(s.r * Math.cos(aa), s.r * Math.sin(aa))); }
+        ribbon(pts, 2, 14, s.o.c0, s.o.c1, dim);
+      }
+      heads.push(nd);
+    });
+  });
+  // heads on top of every tail
+  heads.forEach(nd => {
+    const hot = hover === nd || openNd === nd, rr = (hot ? 9.5 : 7) * nd.k, o = orbitOf(nd);
+    if (hot) { cx2.fillStyle = `rgba(${mix(o.c0, o.c1, .3)},.35)`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * 2.4, 0, 7); cx2.fill(); }
+    cx2.fillStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr, 0, 7); cx2.fill();
+  });
+  cx2.restore();
+  // labels last, never clipped
+  heads.forEach(nd => {
+    const hot = hover === nd || openNd === nd;
+    nd.hs = (nd.hs || 0) + ((hot ? 1 : 0) - (nd.hs || 0)) * .22;            // eased hover scale
+    nd.lw = 0;
+    const la = Math.min(1, (nd.far > R0 * .5 ? .75 : 1) * nd.dim * (nd.hidden ? .25 : 1) + nd.hs * .3);
+    const fs = (narrow ? 11.5 : 13) + nd.hs * (narrow ? 2.5 : 3.5);
+    cxl.font = `${nd.hs > .5 ? 500 : 400} ${fs.toFixed(1)}px "Noto Sans TC", sans-serif`;
+    cxl.fillStyle = `rgba(246,241,255,${la})`; cxl.shadowColor = 'rgba(20,8,50,.9)'; cxl.shadowBlur = 6;
+    if (e > .5 && !narrow) { cxl.save(); cxl.translate(nd.sx + 4, nd.sy - 12); cxl.rotate(-.66); cxl.fillText(nd.n.t, 0, 0); cxl.restore(); }
+    else {
+      // phones: only the near half gets labels, so the small screen is not a wall of text
+      if (narrow && e < .5 && nd.far > 0 && !hot) { cxl.shadowBlur = 0; return; }
+      const tw = cxl.measureText(nd.n.t).width, gap = 12 * Math.max(.8, nd.k);
+      const x = nd.sx + gap + tw > W - 8 ? nd.sx - gap - tw : nd.sx + gap;   // flip to the left at the screen edge
+      cxl.fillText(nd.n.t, x, nd.sy + fs * .32);
+      nd.lx = x; nd.ly = nd.sy - fs * .7; nd.lw = tw; nd.lh = fs * 1.4;   // label box, clickable too
+    }
+    cxl.shadowBlur = 0;
+  });
+  if (e > .02) drawTimeline(e);
+  focus(PX, PY, e);
+}
+
+// depth of field: on the orbit plane, distance from the camera runs along the screen's (rolled) vertical,
+// so a gradient mask through the planet = a focus plane. Far side (top) and near side (bottom) melt into the blur.
+function focus(PX, PY, e) {
+  cxb.setTransform(1, 0, 0, 1, 0, 0); cxb.clearRect(0, 0, cvb.width, cvb.height); cxb.drawImage(cv, 0, 0);
+  const amt = (narrow ? 2.2 : 3.4) * (1 - e) * Math.min(1, .55 + view.elev * .5);
+  cvb.style.setProperty('--dof', amt.toFixed(2) + 'px');
+  if (amt < .05) { cv.style.webkitMaskImage = cv.style.maskImage = 'none'; return; }
+  const A = Math.PI + view.roll, sa = Math.sin(A), ca = Math.cos(A);
+  const len = Math.abs(W * sa) + Math.abs(H * ca);
+  const p0 = len / 2 + (PX - W / 2) * sa - (PY - H / 2) * ca;
+  const Rv = R0 * 1.1 * view.fit * cam.zoom * Math.sin(view.elev);
+  const st = [[-Rv * 1.05, 0], [-Rv * .3, 1], [Rv * .25, 1], [Rv * 1.1, .05]]
+    .map(([t, a]) => `rgba(0,0,0,${a}) ${(p0 + t).toFixed(1)}px`).join(',');
+  const m = `linear-gradient(${(A * 180 / Math.PI).toFixed(2)}deg,${st})`;
+  cv.style.webkitMaskImage = m; cv.style.maskImage = m;
+}
+
+let planet = { x: 0, y: 0, r: 0 }, pulse = 0;
+function drawPlanet(x, y, r, e) {
+  // soft halo
+  const h = cx2.createRadialGradient(x, y, r * .9, x, y, r * 1.8);
+  h.addColorStop(0, 'rgba(255,170,120,.12)'); h.addColorStop(1, 'rgba(255,170,120,0)');
+  cx2.fillStyle = h; cx2.beginPath(); cx2.arc(x, y, r * 1.8, 0, 7); cx2.fill();
+  // body: pastel illustration gradient
+  const g = cx2.createLinearGradient(x - r, y - r, x + r, y + r);
+  g.addColorStop(0, '#ffd27a'); g.addColorStop(.45, '#f27aa0'); g.addColorStop(1, '#6a4fe0');
+  cx2.fillStyle = g; cx2.beginPath(); cx2.arc(x, y, r, 0, 7); cx2.fill();
+  // painted bands
+  cx2.save(); cx2.beginPath(); cx2.arc(x, y, r, 0, 7); cx2.clip();
+  [[-.35, .16, 'rgba(255,255,255,.18)'], [.05, .1, 'rgba(255,230,200,.22)'], [.42, .2, 'rgba(80,40,170,.25)']].forEach(([oy, th, c]) => {
+    const ro = view.roll * (1 - e); cx2.fillStyle = c; cx2.beginPath(); cx2.ellipse(x - Math.sin(ro) * oy * r, y + Math.cos(ro) * oy * r, r * 1.2, th * r, -.18 + ro, 0, 7); cx2.fill(); });
+  const sh = cx2.createRadialGradient(x - r * .4, y - r * .45, r * .1, x, y, r * 1.1);
+  sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(30,10,70,.45)');
+  cx2.fillStyle = sh; cx2.fillRect(x - r, y - r, r * 2, r * 2); cx2.restore();
+  frost(x, y, r);
+  // breathing ring that invites a click
+  if (!reduce && e < .5) { const k = (Math.sin(performance.now() / 700) + 1) / 2;
+    cx2.strokeStyle = `rgba(255,255,255,${.1 + k * .18})`; cx2.lineWidth = 1.5; cx2.beginPath(); cx2.arc(x, y, r * (1.12 + k * .06), 0, 7); cx2.stroke(); }
+  if (pulse > 0) { cx2.strokeStyle = `rgba(255,255,255,${pulse * .6})`; cx2.lineWidth = 2; cx2.beginPath(); cx2.arc(x, y, r * (1 + (1 - pulse) * 2.4), 0, 7); cx2.stroke(); }
+}
+function drawTimeline(e) {
+  const [ax, ay] = slot(0), [bx, by] = slot(ORDER.length - 1);
+  cx2.globalAlpha = e;
+  cx2.strokeStyle = 'rgba(255,255,255,.35)'; cx2.lineWidth = 1; cx2.beginPath();
+  if (narrow) { cx2.moveTo(ax, ay - 16); cx2.lineTo(bx, by + 16); } else { cx2.moveTo(ax - 40, ay); cx2.lineTo(bx + 20, by); }
+  cx2.stroke();
+  cx2.font = '12px "IBM Plex Mono", monospace';
+  ORBITS.forEach(o => { const [x, y] = slot(ORDER.findIndex(z => z.o === o)); cx2.fillStyle = o.c0;
+    if (narrow) { cx2.textAlign = 'right'; cx2.fillText(`${o.name} ${o.years.split('–')[0]}`, x - 16, y + 4); }
+    else { cx2.textAlign = 'center'; cx2.fillText(`${o.name} ${o.years.split('–')[0]}`, x, y + 30); } });
+  cx2.textAlign = 'center'; cx2.fillStyle = 'rgba(246,241,255,.9)'; cx2.font = `${narrow ? 12.5 : 16}px "Noto Serif TC", serif`;
+  cx2.fillText(narrow ? '24 年，攤開成一條線。點星球回到軌道。' : '24 年的四條軌道，攤開就是一條時間軸。再點一次星球，回到軌道。', W / 2, narrow ? H * .76 + 46 : ay + 92);
+  cx2.textAlign = 'left'; cx2.globalAlpha = 1;
+}
+
+// ---- sound: one voice per orbit, soft and short ----
+let AC = null, soundOn = true;
+function audio() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { soundOn = false; } } if (AC && AC.state === 'suspended') AC.resume(); }
+function ping(o) {
+  if (!soundOn || !AC || AC.state !== 'running') return;
+  const now = AC.currentTime, out = AC.createGain(); out.gain.value = .0001; out.connect(AC.destination);
+  const env = (g, peak, dec) => { g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(peak, now + .012); g.gain.exponentialRampToValueAtTime(.0001, now + dec); };
+  const voice = (type, freq, peak, dec) => { const os = AC.createOscillator(), g = AC.createGain(); os.type = type; os.frequency.value = freq; env(g, peak, dec); os.connect(g).connect(AC.destination); os.start(now); os.stop(now + dec + .05); };
+  if (o.wave === 'marimba') { voice('sine', o.note, .12, .35); voice('sine', o.note * 4, .03, .12); }          // warm wood
+  else if (o.wave === 'bell') { voice('sine', o.note, .08, .9); voice('sine', o.note * 2.76, .035, .5); }       // soft bell
+  else if (o.wave === 'pluck') { voice('triangle', o.note, .08, .28); voice('sine', o.note * 2, .03, .18); }     // pluck
+  else { voice('sine', o.note, .06, 1.2); voice('sine', o.note * 1.5, .03, 1.0); voice('sine', o.note * 2.01, .02, .8); } // glass
+}
+addEventListener('pointerdown', audio, { once: false });
+const sndBtn = document.getElementById('snd');
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.textContent = soundOn ? '音效 開' : '音效 關'; if (soundOn) audio(); });
+
+// ---- interaction: drag to tilt/spin, wheel or pinch to zoom, click a comet or the planet ----
+const tip = document.getElementById('tip');
+const pts = new Map(); let drag = null, moved = 0, pinch0 = null;
+// a project is hit by its dot (generous radius) or by its name label
+function pick(x, y) {
+  let best = null, bd = narrow ? 28 : 22;
+  const all = S.flatMap(s => s.nodes).filter(nd => !nd.hidden);
+  all.forEach(nd => { const d = Math.hypot(nd.sx - x, nd.sy - y); if (d < bd) { bd = d; best = nd; } });
+  if (best) return best;
+  const pad = 5;
+  return all.find(nd => nd.lw && x > nd.lx - pad && x < nd.lx + nd.lw + pad && y > nd.ly - pad && y < nd.ly + nd.lh + pad) || null;
+}
+const onPlanet = (x, y) => Math.hypot(planet.x - x, planet.y - y) < planet.r * 1.1;
+function setHover(nd, x, y) {
+  if (nd !== hover) { hover = nd; if (nd) ping(nd.o || orbitOf(nd)); }
+  cv.classList.toggle('hot', !!nd || (!nd && onPlanet(x, y)));
+  if (nd) { const o = orbitOf(nd); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = nd.n.title; const sp = document.createElement('span'); sp.textContent = o.name; tip.append(b, sp);
+    tip.style.left = nd.sx + 'px'; tip.style.top = nd.sy + 'px'; tip.style.opacity = 1; }
+  else tip.style.opacity = 0;
+}
+const orbitOf = nd => S.find(s => s.nodes.includes(nd)).o;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; camTarget = null; touch();
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: cam.zoom }; drag = null; }
+  else drag = { x: e.clientX, y: e.clientY };
+});
+cv.addEventListener('pointermove', e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch0 && pts.size === 2) { const [a, b] = [...pts.values()]; cam.zoom = Math.max(.6, Math.min(1.9, pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d)); return; }
+  if (drag && mode === 0) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved += Math.abs(dx) + Math.abs(dy); touch();
+    vel.yaw = dx * .006; vel.elev = dy * .005;
+    cam.yaw += vel.yaw; cam.elev = Math.max(.22, Math.min(1.5, cam.elev + vel.elev));
+    drag = { x: e.clientX, y: e.clientY }; cv.classList.add('drag'); setHover(null, e.clientX, e.clientY); return;
+  }
+  if (e.pointerType === 'mouse') setHover(pick(e.clientX, e.clientY), e.clientX, e.clientY);
+});
+const end = e => {
+  pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null;
+  cv.classList.remove('drag');
+  if (drag && moved < 6) {
+    const nd = pick(e.clientX, e.clientY);
+    if (nd) { if (e.pointerType !== 'mouse') ping(orbitOf(nd)); openCard(orbitOf(nd), nd.n, [nd.sx, nd.sy]); }
+    else if (onPlanet(e.clientX, e.clientY)) togglePlanet();
+    else closePanel();
+  }
+  drag = null;
+};
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+cv.addEventListener('pointerleave', () => { if (!drag) setHover(null, -1, -1); });
+cv.addEventListener('wheel', e => { e.preventDefault(); touch(); cam.zoom = Math.max(.6, Math.min(1.9, cam.zoom * Math.exp(-e.deltaY * .0012))); }, { passive: false });
+document.getElementById('reset').addEventListener('click', () => { camTarget = { ...DEF }; touch(); });
+function togglePlanet() { mode = mode ? 0 : 1; pulse = 1; closePanel(); setHover(null, -1, -1); if (mode) camTarget = { ...DEF }; }
+
+// ---- pop-up: grows out of the comet into the centre, its orbit lights up ----
+const panel = document.getElementById('panel'), scrim = document.getElementById('scrim');
+let openNd = null, legendFocus = null;
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.append(e); return e; }
+// small version of the system: four rings, this project's ring lit, one comet circling the planet
+function mini(o) {
+  const idx = ORBITS.indexOf(o), svg = el('svg', { viewBox: '0 0 76 52', class: 'mini', 'aria-hidden': 'true' });
+  const defs = el('defs', {}, svg);
+  const lg = el('linearGradient', { id: 'mg', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  el('stop', { offset: 0, 'stop-color': o.c1 }, lg); el('stop', { offset: 1, 'stop-color': o.c0 }, lg);
+  const pg = el('linearGradient', { id: 'mp', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  [['0', '#ffd27a'], ['.45', '#f27aa0'], ['1', '#6a4fe0']].forEach(([of, c]) => el('stop', { offset: of, 'stop-color': c }, pg));
+  const cx = 38, cy = 28, rx = i => 14 + i * 7, ry = i => rx(i) * .5;
+  const back = el('g', {}, svg);
+  ORBITS.forEach((_, i) => el('path', { d: `M${cx - rx(i)},${cy} A${rx(i)},${ry(i)} 0 0 1 ${cx + rx(i)},${cy}`, fill: 'none', stroke: i === idx ? 'url(#mg)' : 'rgba(170,140,255,.28)', 'stroke-width': i === idx ? 2.6 : 1.4 }, back));
+  el('circle', { cx, cy, r: 7.5, fill: 'url(#mp)' }, svg);
+  ORBITS.forEach((_, i) => el('path', { d: `M${cx - rx(i)},${cy} A${rx(i)},${ry(i)} 0 0 0 ${cx + rx(i)},${cy}`, fill: 'none', stroke: i === idx ? 'url(#mg)' : 'rgba(170,140,255,.28)', 'stroke-width': i === idx ? 2.6 : 1.4 }, svg));
+  const dot = el('circle', { r: 2.8, fill: '#fff' }, svg);
+  const R = rx(idx), r2 = ry(idx);
+  if (reduce) { dot.setAttribute('cx', cx); dot.setAttribute('cy', cy + r2); }
+  else el('animateMotion', { dur: (o.period / 6).toFixed(1) + 's', repeatCount: 'indefinite', path: `M${cx - R},${cy} A${R},${r2} 0 1 0 ${cx + R},${cy} A${R},${r2} 0 1 0 ${cx - R},${cy}` }, dot);
+  return svg;
+}
+const ONLINE = /^https?:$/.test(location.protocol);   // YouTube refuses to play inside a file:// page
+function slideNode(m, i, total) {
+  const f = document.createElement('figure'); f.className = 'slide' + (m.v ? ' v' : '');
+  f.setAttribute('role', 'group'); f.setAttribute('aria-label', `${i + 1} / ${total}：${m.cap || ''}`);
+  const poster = m.img || m.poster || (m.yt ? `https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg` : '');
+  if (poster) { const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${poster}")`; f.append(bg); }
+  const fr = document.createElement('div'); fr.className = 'fr'; f.append(fr);
+  if (m.img) { const im = document.createElement('img'); im.className = 'pic'; im.src = m.img; im.alt = m.cap || ''; im.loading = 'lazy'; fr.append(im); }
+  else { fr.append(facade(m, poster)); }
+  if (m.cap) { const c = document.createElement('figcaption'); c.textContent = m.cap; f.append(c); }
+  return f;
+}
+function playIn(fr, m, poster, preview) {
+  stopAll(); const f = document.createElement('iframe');
+  const q = `autoplay=1&rel=0&playsinline=1${preview ? '&mute=1' : ''}`;
+  f.src = m.list ? `https://www.youtube.com/embed/videoseries?list=${m.list}&${q}` : `https://www.youtube.com/embed/${m.yt}?${q}`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = m.cap || 'video';
+  f.dataset.m = JSON.stringify(m); f.dataset.poster = poster || '';
+  fr.replaceChildren(f);
+}
+// on the published site the first video of a card starts right away (muted preview, sound with one tap in the player)
+function previewSlide(i) {
+  if (!ONLINE) return;
+  const sl = document.querySelectorAll('#pmedia .slide')[i]; if (!sl) return;
+  const b = sl.querySelector('.play'); if (b) b.dispatchEvent(new CustomEvent('preview'));
+}
+function facade(m, poster) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'play'; b.setAttribute('aria-label', '播放：' + (m.cap || ''));
+  if (poster) b.style.backgroundImage = `url("${poster}")`;
+  else b.style.background = 'linear-gradient(135deg,#f0508c,#4b4ae6)';
+  const l = document.createElement('span'); l.className = 'pl'; l.textContent = m.cap || ''; b.append(l);
+  b.addEventListener('click', () => {
+    const watch = m.list ? `https://www.youtube.com/playlist?list=${m.list}` : (m.v ? `https://www.youtube.com/shorts/${m.yt}` : YT(m.yt));
+    if (!ONLINE) { window.open(watch, '_blank', 'noopener'); return; }
+    playIn(b.parentNode, m, poster, false);
+  });
+  b.addEventListener('preview', () => playIn(b.parentNode, m, poster, true));
+  return b;
+}
+// put every playing video back to its poster (when sliding away or closing)
+function stopAll(except) {
+  document.querySelectorAll('#pmedia iframe').forEach(f => { if (f === except) return; f.replaceWith(facade(JSON.parse(f.dataset.m), f.dataset.poster)); });
+}
+let slideIdx = 0, slideGo = null;
+function buildMedia(list) {
+  const box = document.getElementById('pmedia'); box.replaceChildren(); slideGo = null;
+  if (!list || !list.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const tr = document.createElement('div'); tr.className = 'track' + (list.some(m => m.v) ? ' hasv' : ''); box.append(tr);
+  list.forEach((m, i) => tr.append(slideNode(m, i, list.length)));
+  const capBar = document.createElement('div'), capT = document.createElement('span');
+  capBar.className = 'mcap'; capT.className = 't'; capT.setAttribute('aria-live', 'polite'); capBar.append(capT); box.append(capBar);
+  capT.textContent = list[0].cap || '';
+  if (list.length < 2) return;
+  const prev = document.createElement('button'), next = document.createElement('button'), bar = document.createElement('div'), cnt = document.createElement('div');
+  prev.className = 'mnav prev'; next.className = 'mnav next'; prev.type = next.type = 'button';
+  prev.textContent = '‹'; next.textContent = '›'; prev.setAttribute('aria-label', '上一個'); next.setAttribute('aria-label', '下一個');
+  bar.className = 'mbar'; cnt.className = 'mcount'; list.forEach(() => bar.append(document.createElement('i')));
+  box.append(prev, next, cnt); capBar.append(bar);
+  const show = i => { slideIdx = i; prev.disabled = i === 0; next.disabled = i === list.length - 1;
+    [...bar.children].forEach((d, k) => d.classList.toggle('on', k === i)); cnt.textContent = `${i + 1} / ${list.length}`; capT.textContent = list[i].cap || ''; };
+  slideGo = i => { i = Math.max(0, Math.min(list.length - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+  prev.addEventListener('click', () => slideGo(slideIdx - 1)); next.addEventListener('click', () => slideGo(slideIdx + 1));
+  let st; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => {
+    const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== slideIdx) { stopAll(); show(i); previewSlide(i); } }, 90); }, { passive: true });
+  show(0);
+}
+function openCard(o, n, from) {
+  const $ = id => document.getElementById(id);
+  if (!openNd) legendFocus = focusId;
+  openNd = S.flatMap(s => s.nodes).find(nd => nd.n === n) || null;
+  focusId = o.id;
+  $('ptag').textContent = `${o.name} · ${o.years}`; $('ptag').style.color = o.c0;
+  $('pmini').replaceChildren(mini(o));
+  $('ptitle').textContent = n.title; $('psub').textContent = n.sub || ''; $('pdesc').textContent = n.desc || '';
+  const big = $('pbig'); big.textContent = '';
+  if (n.big) { big.append(n.big[0]); const sm = document.createElement('small'); sm.textContent = n.big[1]; big.append(sm); big.style.color = o.c0; }
+  const media = MEDIA[n.t]; buildMedia(media); panel.scrollTop = 0;
+  if (media) setTimeout(() => { if (openNd && openNd.n === n) previewSlide(0); }, 450);
+  const L = $('plinks'); L.textContent = '';
+  // videos now play right in the card, so their YouTube links are dropped; other links stay
+  [...(n.links || []).filter(([, h]) => !(media && /youtu/.test(h))), ...(DOC[n.t] ? [['看這個專案的完整說明', DOC[n.t]]] : [])].map(([label, href]) => [label, /^https?:/.test(href) ? href : (() => { const [u, h] = href.split('#'); return `${u}?from=orbit&p=${encodeURIComponent(n.t)}${h ? '#' + h : ''}`; })()]).forEach(([label, href]) => {
+    const a = document.createElement('a'); a.href = href; a.textContent = label;
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    const s = document.createElement('span'); s.textContent = '↗'; a.append(s); L.append(a);
+  });
+  // start the card at the comet, then let it grow into the centre
+  const fx = from ? from[0] - W / 2 : 0, fy = from ? from[1] - H / 2 : 0;
+  panel.style.transition = 'none'; panel.classList.remove('on');
+  panel.style.setProperty('--fx', fx + 'px'); panel.style.setProperty('--fy', fy + 'px');
+  void panel.offsetWidth; panel.style.transition = '';
+  panel.classList.add('on'); scrim.classList.add('on'); panel.setAttribute('aria-hidden', 'false');
+  setHover(null, -1, -1); if (!from) $('px').focus({ preventScroll: true });
+}
+function closePanel() {
+  if (!openNd && !panel.classList.contains('on')) return;
+  if (openNd) { panel.style.setProperty('--fx', (openNd.sx - W / 2) + 'px'); panel.style.setProperty('--fy', (openNd.sy - H / 2) + 'px'); }
+  stopAll(); setTimeout(() => { if (!openNd) buildMedia(null); }, 500);
+  panel.classList.remove('on'); scrim.classList.remove('on'); panel.setAttribute('aria-hidden', 'true');
+  openNd = null; focusId = legendFocus;
+}
+document.getElementById('px').addEventListener('click', closePanel);
+scrim.addEventListener('click', closePanel);
+addEventListener('keydown', e => { if (e.key === 'Escape') closePanel();
+  if (openNd && slideGo && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) slideGo(slideIdx + (e.key === 'ArrowRight' ? 1 : -1)); });
+
+// ---- legend: light up one orbit ----
+const legend = document.getElementById('legend');
+ORBITS.forEach(o => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  const i = document.createElement('i'); i.style.background = `linear-gradient(90deg,${o.c1},${o.c0})`;
+  const n = document.createElement('b'); n.textContent = o.name; n.style.fontWeight = 500;
+  const y = document.createElement('span'); y.textContent = o.years; b.append(i, n, y);
+  b.addEventListener('click', () => { audio(); ping(o); if (openNd) closePanel(); focusId = focusId === o.id ? null : o.id; legendFocus = focusId;
+    [...legend.children].forEach(c => c.setAttribute('aria-pressed', 'false')); if (focusId) b.setAttribute('aria-pressed', 'true'); });
+  legend.append(b);
+});
+
+// ---- keyboard list (appears on Tab) ----
+const list = document.getElementById('list');
+ALL.forEach(({ o, n }) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${o.name}｜${n.title}`; b.addEventListener('click', () => openCard(o, n)); list.append(b); });
+const pb = document.createElement('button'); pb.type = 'button'; pb.textContent = '切換時間軸／軌道'; pb.addEventListener('click', togglePlanet); list.prepend(pb);
+
+// ---- loop ----
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  // orbit speed: starts from rest, glides to a calm pace, and eases almost to a stop over a project
+  const want = reduce ? 0 : (hover ? .1 : openNd ? .2 : 1) * (mode ? 0 : 1);
+  speed += (want - speed) * Math.min(1, dt * (hover ? 1.4 : .7)); t += dt * speed * .62;
+  modeT += ((mode ? 1 : 0) - modeT) * Math.min(1, dt * 3);
+  pulse = Math.max(0, pulse - dt * 1.6);
+  if (!drag) { // inertia after a flick, then ease back toward the target view if one is set
+    cam.yaw += vel.yaw; cam.elev = Math.max(.22, Math.min(1.5, cam.elev + vel.elev)); vel.yaw *= .92; vel.elev *= .9;
+    if (camTarget) { for (const k in camTarget) cam[k] += (camTarget[k] - cam[k]) * Math.min(1, dt * 2);
+      if (Math.abs(cam.yaw - camTarget.yaw) + Math.abs(cam.elev - camTarget.elev) + Math.abs(cam.roll - camTarget.roll) + Math.abs(cam.zoom - camTarget.zoom) < .002) camTarget = null; }
+  }
+  // handheld sway: fades in very slowly from the opening angle, never jumps.
+  // Over a project the sway itself slows to a halt (its clock eases to 0) and picks up again when the cursor leaves.
+  const idle = now - lastTouch > 2600 && !drag && !pinch0 && !mode && !reduce;
+  if (idle) drift += (1 - drift) * Math.min(1, dt * .12); else if (mode || reduce) drift += (0 - drift) * Math.min(1, dt * 2);
+  tdRate += ((hover || openNd ? 0 : 1) - tdRate) * Math.min(1, dt * (hover || openNd ? 1.1 : .5));
+  td += dt * tdRate;
+  const dE = .11 * Math.sin(td * .13) + .03 * Math.sin(td * .31);   // a little higher / a little lower
+  const dR = .07 * Math.sin(td * .1) + .02 * Math.sin(td * .23);    // lean eases left-low / right-low
+  const dY = .14 * Math.sin(td * .06);                              // the camera slowly circles
+  const m = narrow ? .6 : 1;
+  view.yaw = cam.yaw + dY * drift;
+  view.elev = Math.max(.22, Math.min(1.5, cam.elev + dE * drift * m));
+  view.roll = cam.roll + dR * drift * m;
+  // steeper views make the system taller: pull back a little so the outer ring stays on screen
+  view.fit = Math.min(1, H * .42 / (R0 * 1.12 * Math.sin(view.elev)));
+  draw();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', size); size();
+// returning from a description page (…orbit.html#p=<project>): reopen the card you left from
+(() => {
+  const m = location.hash.match(/^#p=(.+)$/); if (!m) return;
+  const name = decodeURIComponent(m[1]); history.replaceState(null, '', location.pathname + location.search);
+  setTimeout(() => { const nd = S.flatMap(s => s.nodes).find(x => x.n.t === name); if (nd) openCard(orbitOf(nd), nd.n, [nd.sx, nd.sy]); }, 700);
+})(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

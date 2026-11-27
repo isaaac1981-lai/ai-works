@@ -432,5 +432,21 @@
   if (caseVideo) caseVideo.addEventListener('play', () => stopOthers(null));
 }
 </script>
+
+<!-- came here from the orbit page (?from=orbit&p=…): offer a one-click way back to the same project -->
+<script>
+(() => {
+  const q = new URLSearchParams(location.search); if (q.get('from') !== 'orbit') return;
+  const a = document.createElement('a');
+  a.href = 'c/orbit.html#p=' + encodeURIComponent(q.get('p') || '');
+  a.textContent = '← 回到軌道';
+  a.setAttribute('aria-label', '回到軌道頁，打開剛才的專案');
+  a.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:14px;white-space:nowrap;' +
+    'padding:clamp(16px,1.7vw,24px) clamp(28px,3vw,44px);border-radius:999px;background:rgba(36,18,79,.92);color:#f6f1ff;border:2px solid rgba(176,124,255,.6);' +
+    'font:500 clamp(22px,2.2vw,30px)/1 "Noto Sans TC",-apple-system,"PingFang TC",sans-serif;text-decoration:none;letter-spacing:.04em;' +
+    'box-shadow:0 10px 30px rgba(20,8,50,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)';
+  document.body.append(a);
+})();
+</script>
 </body>
 </html>

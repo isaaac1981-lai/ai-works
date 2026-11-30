@@ -179,15 +179,15 @@ function glyph(ctx, kind, x, y, sz, a) {          // x = left edge, y = text mid
 }
 const DOC = {
   '車進北美館': 'index.html#p-car', 'Avignon OFF': 'index.html#p-avignon', '開房間戲劇節': 'index.html#p-room', '雲門技術培訓': 'index.html#p-cloudgate',
-  '北藝中心工程': 'index.html#p-tpac', '國家戲劇院整修': 'index.html#p-ntch', '國家音樂廳修繕': 'index.html#p-ntch', '兩廳院專訪': 'index.html#p-talks',
+  '北藝中心工程': 'index.html#p-tpac', '戲劇院與音樂廳整修': 'index.html#p-ntch', '兩廳院專訪': 'index.html#p-talks',
   '微電影三部曲': 'index.html#p-trilogy', '一個機會 一個新生命': 'index.html#p-newlife', '內政部宣導片': 'index.html#p-yanxing',
   '嘉義文觀局': 'index.html#p-chiayi', '美國大學廣告投放': 'index.html#p-usad',
   '星展環星匯': '../index.html#caseA', '退撫儲金': '../index.html#caseB', '浮城': '../index.html#narrative',
   '動物狂想曲': 'index.html#p-award', '書封插畫設計': '../index.html#image',
 };
 const MEDIA = {
-  '國家戲劇院整修': [V('_fZLTcH8xrM', '國家戲劇院整修工程')],
-  '微電影三部曲': [V('B3sOXysTgRI', '《玉米濃湯》')],
+  '戲劇院與音樂廳整修': [V('_fZLTcH8xrM', '國家戲劇院整修工程')],
+  '微電影三部曲': [V('B3sOXysTgRI', '01《玉米濃湯》'), V('0A0omQ89Sng', '02《人生變化球》'), V('XmHmt_Hkx7s', '03《初戀紙飛機》')],
   '一個機會 一個新生命': [V('IXgIni2u2Yg', '一個機會 一個新生命（訪談拍攝）')],
   '嘉義文觀局': [{ list: 'PLOMECLaRLAIClSpI5HHg27TlaU8DZbN_8', cap: '嘉義縣文化觀光局系列（播放清單・9 支）', poster: 'https://i.ytimg.com/vi/YJVi24Dgz7k/maxresdefault.jpg' }],
   '星展環星匯': [V('bNQGb0HoAt4', '情境引導 Case Film', { poster: '../dbs-case-poster.jpg' }),
@@ -209,8 +209,7 @@ const ORBITS = [
   ]},
   { id:'act2', name:'紀錄片', years:'2013–2017', c0:'#6fe7f7', c1:'#4b4ae6', note:329.63, wave:'bell', period:40, nodes:[
     { t:'北藝中心工程', y:2014, title:'大型劇院工程的無濾鏡紀錄', sub:'臺北表演藝術中心公共工程紀錄片・專案導演／拍攝／剪輯', big:['20+ 場','工程角色深度專訪'], desc:'訪談建築師、評審、結構與聲學顧問、工程師與工班；颱風前後在鷹架上待命拍攝；依工序規劃縮時攝影的鏡位與時程。' },
-    { t:'國家戲劇院整修', y:2016, title:'國家戲劇院舞台設備更新', sub:'工程全紀錄・紀錄片導演／攝影', big:['9 個月','完整工程週期'], desc:'場館還在營運，外部團隊要照規矩才進得去。', links:[['觀看紀錄片', YT('_fZLTcH8xrM')]] },
-    { t:'國家音樂廳修繕', y:2015, title:'國家音樂廳修繕工程', sub:'座椅、舞台木地板、管風琴・拍攝／剪輯', desc:'我拍過管風琴被一根一根拆下來、編號、再裝回去。維護場館的人，幾乎不會被看見。' },
+    { t:'戲劇院與音樂廳整修', y:2016, title:'國家戲劇院・國家音樂廳整修紀錄', sub:'紀錄片導演／攝影・剪輯', big:['9 個月','國家戲劇院舞台設備更新全紀錄'], desc:'國家戲劇院 9 個月的舞台設備更新全紀錄，加上國家音樂廳的座椅、舞台木地板與管風琴修繕。場館還在營運，外部團隊要照規矩才進得去。' },
     { t:'兩廳院專訪', y:2017, title:'兩廳院年度紀錄片與名家專訪', sub:'拍攝／剪輯・訪綱擬定', desc:'藝術家、導演、編舞家、設計群的專訪拍攝；記者會側拍；30 週年名家專訪。' },
   ]},
   { id:'act3', name:'製作統籌', years:'2018–2025', c0:'#f0508c', c1:'#8a3fd1', note:392.0, wave:'pluck', period:56, nodes:[

@@ -97,6 +97,8 @@ img{display:block;max-width:100%}
 .yt{position:relative;aspect-ratio:16/9;background:#222 center/cover no-repeat;border-radius:10px;overflow:hidden;cursor:pointer}
 .yt.v{aspect-ratio:9/16}
 .mini .yt{margin-top:12px}
+[id^="p-"]{scroll-margin-top:84px}
+.yt.sm .pl{font-size:12.5px}
 .yt.list{background:linear-gradient(135deg,var(--a3),#4b4ae6)}
 /* arriving from the orbit page: the project glows once so the eye lands on it */
 .arrive{animation:arrive 2.4s ease-out}
@@ -272,9 +274,8 @@ footer a{color:var(--ink)}
       <div>
         <div class="tag" style="color:var(--a2)">Case 04</div>
         <h3>從日常演出到設備翻修</h3>
-        <div class="src">兩廳院年度紀錄片 · 國家音樂廳修繕 · 國家戲劇院舞台設備更新 · 拍攝／剪輯</div>
+        <div class="src">國家戲劇院舞台設備更新 · 國家音樂廳修繕 · 兩廳院年度紀錄片 · 拍攝／剪輯</div>
         <div class="big" style="color:var(--a2)">9 個月<small>國家戲劇院工程全紀錄</small></div>
-        <p class="quote" style="color:var(--a2)"><span>我拍過管風琴被一根一根拆下來、編號、再裝回去。維護場館的人，幾乎不會被看見。</span></p>
       </div>
       <div>
         <div class="yt" data-yt="_fZLTcH8xrM"><div class="pl">國家戲劇院整修工程</div></div>
@@ -313,7 +314,11 @@ footer a{color:var(--ink)}
           <div><dt>做法</dt><dd>整合不同障別傷友的職能，用電影劇組的分工重新配置：輪椅使用者負責後製，其他夥伴在現場支援，再搭配外部劇組，半年內從開拍走到上映。</dd></div>
           <div><dt>結果</dt><dd>三部片在社會企業十週年活動播映，公司其後成立影片部門。</dd></div>
         </dl>
-        <div class="yt" data-yt="B3sOXysTgRI" style="margin-top:22px"><div class="pl">《玉米濃湯》</div></div>
+        <div class="yt" data-yt="B3sOXysTgRI" style="margin-top:22px"><div class="pl">01《玉米濃湯》</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="yt sm" data-yt="0A0omQ89Sng"><div class="pl">02《人生變化球》</div></div>
+          <div class="yt sm" data-yt="XmHmt_Hkx7s"><div class="pl">03《初戀紙飛機》</div></div>
+        </div>
       </div>
     </article>
     <article id="p-yanxing" class="case">
@@ -428,9 +433,14 @@ footer a{color:var(--ink)}
   const arrive = () => {
     const t = location.hash.startsWith('#p-') && document.getElementById(location.hash.slice(1)); if (!t) return;
     const de = document.documentElement, sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto';   // land instantly, no long glide
-    t.scrollIntoView({ block: 'center' }); de.style.scrollBehavior = sb;
+    // short items (mini cards) sit in the middle; tall case studies start at their top, under the bar
+    const land = () => { de.style.scrollBehavior = 'auto'; t.scrollIntoView({ block: t.offsetHeight > innerHeight * .7 ? 'start' : 'center' }); de.style.scrollBehavior = sb; };
+    land(); setTimeout(land, 350); if (document.fonts) document.fonts.ready.then(land);   // again once fonts/images settle the layout
     t.classList.remove('arrive'); void t.offsetWidth; t.classList.add('arrive');
     const v = t.querySelector('.yt'); if (v && ONLINE) play(v, true);
+    // light the chapter this project belongs to in the top bar
+    const act = ['act4', 'act3', 'act2', 'act1'].map(id => document.getElementById(id)).find(el => el && (el.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (act) document.querySelectorAll('.bar nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + act.id));
   };
   addEventListener('hashchange', arrive);
   if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive);

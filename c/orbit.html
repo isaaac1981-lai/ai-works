@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>An Orbit Showreel of Isaac｜賴志成 影像作品集</title>
+<title>An Orbit of Works & Projects｜賴志成 影像作品・製作經歷</title>
 <meta name="description" content="劇場・紀錄片・AI 影音｜2002–2026。拖曳翻轉、點星球變成時間軸。">
-<meta property="og:title" content="An Orbit Showreel of Isaac｜賴志成 影像作品集">
+<meta property="og:title" content="An Orbit of Works & Projects｜賴志成 影像作品・製作經歷">
 <meta property="og:image" content="https://isaaac1981-lai.github.io/ai-works/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,9 @@ canvas.hot{cursor:pointer}
 .legend button i{width:22px;height:6px;border-radius:3px}
 .legend button span{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-left:auto;padding-left:14px}
 .legend button[aria-pressed=true]{border-color:rgba(255,255,255,.6)}
+.legend .key{display:flex;gap:16px;align-items:center;font-size:12.5px;color:var(--mute);padding:0 4px 4px}
+.legend .key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#fff}
+.legend .key b.o{background:transparent;border:2px solid #fff;box-sizing:border-box}
 .hint{position:fixed;right:clamp(16px,3vw,36px);bottom:26px;z-index:3;font-size:12.5px;color:var(--mute);text-align:right;line-height:1.8}
 .tip{position:fixed;z-index:4;pointer-events:none;padding:6px 12px;border-radius:10px;background:rgba(20,10,48,.85);border:1px solid var(--line);font-size:13.5px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;white-space:nowrap}
 .tip b{font-weight:500}.tip span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:8px}
@@ -107,11 +110,12 @@ canvas.hot{cursor:pointer}
   .title p{font-size:11.5px;margin-top:4px;white-space:nowrap;letter-spacing:0}
   .title h1 .en{font-size:19px;line-height:1.3}
   .title h1 .en span{display:block}
-  .title h1 .zh{font-size:15px;margin-top:4px}
+  .title h1 .zh{font-size:13.5px;margin-top:4px;letter-spacing:.06em;white-space:nowrap}
   .top nav{max-width:150px}
   .top nav .pill{padding:6px 10px;min-height:34px}
   .legend{left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr}
   .legend button span{display:none}
+  .legend .key{grid-column:1/-1;font-size:11.5px}
   .hint{display:none}
   .panel{padding:24px 20px 24px}
   .media{margin:-24px -20px 18px}
@@ -131,7 +135,7 @@ canvas.hot{cursor:pointer}
 
 <div class="top">
   <div class="title">
-    <h1><span class="en">An Orbit Showreel <span>of Isaac</span></span><span class="zh">賴志成 影像作品集</span></h1>
+    <h1><span class="en">An Orbit of Works <span>&amp; Projects</span></span><span class="zh">賴志成｜影像作品・製作經歷</span></h1>
     <p>劇場・紀錄片・AI 影音｜2002–2026</p>
   </div>
   <nav>
@@ -354,7 +358,10 @@ function draw() {
   heads.forEach(nd => {
     const hot = hover === nd || openNd === nd, rr = (hot ? 9.5 : 7) * nd.k, o = orbitOf(nd);
     if (hot) { cx2.fillStyle = `rgba(${mix(o.c0, o.c1, .3)},.35)`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * 2.4, 0, 7); cx2.fill(); }
-    cx2.fillStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr, 0, 7); cx2.fill();
+    if (MEDIA[nd.n.t]) { cx2.fillStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr, 0, 7); cx2.fill(); }
+    else { // project record without video/images: hollow ring
+      cx2.fillStyle = `rgba(30,14,66,${.92 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * .92, 0, 7); cx2.fill();
+      cx2.strokeStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.lineWidth = Math.max(1.6, 2.2 * nd.k); cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * .82, 0, 7); cx2.stroke(); }
   });
   cx2.restore();
   // labels last, never clipped
@@ -640,13 +647,15 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closePanel();
 
 // ---- legend: light up one orbit ----
 const legend = document.getElementById('legend');
+{ const k = document.createElement('div'); k.className = 'key';
+  k.innerHTML = '<span><b></b>可看作品</span><span><b class="o"></b>專案經歷</span>'; legend.append(k); }
 ORBITS.forEach(o => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
   const i = document.createElement('i'); i.style.background = `linear-gradient(90deg,${o.c1},${o.c0})`;
   const n = document.createElement('b'); n.textContent = o.name; n.style.fontWeight = 500;
   const y = document.createElement('span'); y.textContent = o.years; b.append(i, n, y);
   b.addEventListener('click', () => { audio(); ping(o); if (openNd) closePanel(); focusId = focusId === o.id ? null : o.id; legendFocus = focusId;
-    [...legend.children].forEach(c => c.setAttribute('aria-pressed', 'false')); if (focusId) b.setAttribute('aria-pressed', 'true'); });
+    legend.querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', 'false')); if (focusId) b.setAttribute('aria-pressed', 'true'); });
   legend.append(b);
 });
 

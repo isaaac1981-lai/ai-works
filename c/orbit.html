@@ -51,8 +51,9 @@ canvas.hot{cursor:pointer}
 .legend button span{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-left:auto;padding-left:14px}
 .legend button[aria-pressed=true]{border-color:rgba(255,255,255,.6)}
 .legend .key{display:flex;gap:16px;align-items:center;font-size:12.5px;color:var(--mute);padding:0 4px 4px}
-.legend .key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#fff}
-.legend .key b.o{background:transparent;border:2px solid #fff;box-sizing:border-box}
+.legend .key i.g{display:inline-block;margin-right:6px;vertical-align:-1px}
+.legend .key i.v{width:0;height:0;border-left:9px solid #d6c2ff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.legend .key i.im{width:12px;height:9px;border:1.5px solid #d6c2ff;border-radius:2px;box-sizing:border-box}
 .hint{position:fixed;right:clamp(16px,3vw,36px);bottom:26px;z-index:3;font-size:12.5px;color:var(--mute);text-align:right;line-height:1.8}
 .tip{position:fixed;z-index:4;pointer-events:none;padding:6px 12px;border-radius:10px;background:rgba(20,10,48,.85);border:1px solid var(--line);font-size:13.5px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;white-space:nowrap}
 .tip b{font-weight:500}.tip span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:8px}
@@ -167,6 +168,15 @@ canvas.hot{cursor:pointer}
 const YT = id => 'https://www.youtube.com/watch?v=' + id;
 // what opens inside a project card. Only material that is already published (YouTube) or already on the site.
 const V = (id, cap, o = {}) => ({ yt: id, cap, ...o });
+const KIND = t => { const m = MEDIA[t]; if (!m) return null; return m.some(x => x.yt || x.list) ? 'video' : 'image'; };
+function glyph(ctx, kind, x, y, sz, a) {          // x = left edge, y = text middle
+  ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = ctx.strokeStyle = `rgba(214,194,255,${a})`;
+  if (kind === 'video') { ctx.beginPath(); ctx.moveTo(x, y - sz * .5); ctx.lineTo(x + sz * .86, y); ctx.lineTo(x, y + sz * .5); ctx.closePath(); ctx.fill(); }
+  else { ctx.lineWidth = Math.max(1.2, sz * .12); const w = sz * 1.05, h = sz * .82;
+    ctx.beginPath(); ctx.roundRect(x, y - h / 2, w, h, sz * .14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + w * .15, y + h * .32); ctx.lineTo(x + w * .45, y - h * .05); ctx.lineTo(x + w * .62, y + h * .12); ctx.lineTo(x + w * .85, y - h * .18); ctx.lineTo(x + w * .85, y + h * .32); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
 const DOC = {
   '車進北美館': 'index.html#p-car', 'Avignon OFF': 'index.html#p-avignon', '開房間戲劇節': 'index.html#p-room', '雲門技術培訓': 'index.html#p-cloudgate',
   '北藝中心工程': 'index.html#p-tpac', '國家戲劇院整修': 'index.html#p-ntch', '國家音樂廳修繕': 'index.html#p-ntch', '兩廳院專訪': 'index.html#p-talks',
@@ -358,10 +368,7 @@ function draw() {
   heads.forEach(nd => {
     const hot = hover === nd || openNd === nd, rr = (hot ? 9.5 : 7) * nd.k, o = orbitOf(nd);
     if (hot) { cx2.fillStyle = `rgba(${mix(o.c0, o.c1, .3)},.35)`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * 2.4, 0, 7); cx2.fill(); }
-    if (MEDIA[nd.n.t]) { cx2.fillStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr, 0, 7); cx2.fill(); }
-    else { // project record without video/images: hollow ring
-      cx2.fillStyle = `rgba(30,14,66,${.92 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * .92, 0, 7); cx2.fill();
-      cx2.strokeStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.lineWidth = Math.max(1.6, 2.2 * nd.k); cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr * .82, 0, 7); cx2.stroke(); }
+    cx2.fillStyle = `rgba(255,255,255,${.95 * nd.dim})`; cx2.beginPath(); cx2.arc(nd.sx, nd.sy, rr, 0, 7); cx2.fill();
   });
   cx2.restore();
   // labels last, never clipped
@@ -377,10 +384,12 @@ function draw() {
     else {
       // phones: only the near half gets labels, so the small screen is not a wall of text
       if (narrow && e < .5 && nd.far > 0 && !hot) { cxl.shadowBlur = 0; return; }
-      const tw = cxl.measureText(nd.n.t).width, gap = 12 * Math.max(.8, nd.k);
-      const x = nd.sx + gap + tw > W - 8 ? nd.sx - gap - tw : nd.sx + gap;   // flip to the left at the screen edge
+      const kind = KIND(nd.n.t), gs = fs * .62, gw = kind ? gs + fs * .45 : 0;
+      const tw = cxl.measureText(nd.n.t).width, gap = 12 * Math.max(.8, nd.k), full = tw + gw;
+      const x = nd.sx + gap + full > W - 8 ? nd.sx - gap - full : nd.sx + gap;   // flip to the left at the screen edge
       cxl.fillText(nd.n.t, x, nd.sy + fs * .32);
-      nd.lx = x; nd.ly = nd.sy - fs * .7; nd.lw = tw; nd.lh = fs * 1.4;   // label box, clickable too
+      if (kind) glyph(cxl, kind, x + tw + fs * .38, nd.sy - fs * .04, gs, Math.min(1, la * .95));
+      nd.lx = x; nd.ly = nd.sy - fs * .7; nd.lw = full; nd.lh = fs * 1.4;   // label box, clickable too
     }
     cxl.shadowBlur = 0;
   });
@@ -476,7 +485,8 @@ const onPlanet = (x, y) => Math.hypot(planet.x - x, planet.y - y) < planet.r * 1
 function setHover(nd, x, y) {
   if (nd !== hover) { hover = nd; if (nd) ping(nd.o || orbitOf(nd)); }
   cv.classList.toggle('hot', !!nd || (!nd && onPlanet(x, y)));
-  if (nd) { const o = orbitOf(nd); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = nd.n.title; const sp = document.createElement('span'); sp.textContent = o.name; tip.append(b, sp);
+  if (nd) { const o = orbitOf(nd); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = nd.n.title; const sp = document.createElement('span'); const md = MEDIA[nd.n.t], k = KIND(nd.n.t);
+    sp.textContent = `${o.name}・${k === 'video' ? `▶ 影片${md.length > 1 ? ' ' + md.length + ' 支' : ''}` : k === 'image' ? `圖片 ${md.length} 張` : '專案經歷'}`; tip.append(b, sp);
     tip.style.left = nd.sx + 'px'; tip.style.top = nd.sy + 'px'; tip.style.opacity = 1; }
   else tip.style.opacity = 0;
 }
@@ -648,7 +658,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closePanel();
 // ---- legend: light up one orbit ----
 const legend = document.getElementById('legend');
 { const k = document.createElement('div'); k.className = 'key';
-  k.innerHTML = '<span><b></b>可看作品</span><span><b class="o"></b>專案經歷</span>'; legend.append(k); }
+  k.innerHTML = '<span><i class="g v"></i>影片</span><span><i class="g im"></i>圖片</span><span>無符號：專案經歷</span>'; legend.append(k); }
 ORBITS.forEach(o => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
   const i = document.createElement('i'); i.style.background = `linear-gradient(90deg,${o.c1},${o.c0})`;
